@@ -1,0 +1,625 @@
+--// DFX Hub | Click-to-Place + Lock/Unlock + Big-Radius Normal-FE Spark & Grav Up | Vanilla Lua 5.1
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
+
+local LocalPlayer = Players.LocalPlayer
+local Camera = Workspace.CurrentCamera
+local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
+
+if PlayerGui:FindFirstChild("DfxDisasterGui") then
+    PlayerGui:FindFirstChild("DfxDisasterGui"):Destroy()
+end
+
+local DisasterParts = {}
+local PartMovers = {}
+local CurrentMode = "OFF"
+local TargetLocked = false
+local HasPlacedTarget = false
+local GravUpEnabled = false
+
+local AimScreenPos = Vector2.new(0, 0)
+local AimWorldPos = Vector3.new(0, 5, 0)
+local DisasterOrigin = Vector3.new(0, 5, 0)
+local PrevOrigin = Vector3.new(0, 5, 0)
+local TsunamiWaveOrigin = Vector3.new(0, 5, 0)
+local TsunamiForward = Vector3.new(0, 0, -1)
+local elapsedTime = 0
+local MAX_GRAB_DIST = 140
+
+local function IsOwnCharacter(part)
+    local char = LocalPlayer.Character
+    return char ~= nil and part:IsDescendantOf(char)
+end
+
+local function IsAnyPlayerCharacter(part)
+    for _, plr in ipairs(Players:GetPlayers()) do
+        if plr.Character and part:IsDescendantOf(plr.Character) then
+            return true
+        end
+    end
+    return false
+end
+
+local function ClearMovers()
+    for part, movers in pairs(PartMovers) do
+        if movers then
+            if movers.pos and movers.pos.Parent then movers.pos:Destroy() end
+            if movers.gyro and movers.gyro.Parent then movers.gyro:Destroy() end
+        end
+        if part and part.Parent then
+            pcall(function()
+                part.CanCollide = true
+            end)
+        end
+    end
+    for k in pairs(PartMovers) do
+        PartMovers[k] = nil
+    end
+    for i = #DisasterParts, 1, -1 do
+        DisasterParts[i] = nil
+    end
+end
+
+local function AttachMover(part)
+    if PartMovers[part] then
+        return PartMovers[part]
+    end
+    local bp = Instance.new("BodyPosition")
+    bp.Name = "DfxDisasterPos"
+    bp.MaxForce = Vector3.new(5e5, 5e5, 5e5)
+    bp.P = 32000
+    bp.D = 950
+    bp.Position = part.Position
+    bp.Parent = part
+
+    local bg = Instance.new("BodyGyro")
+    bg.Name = "DfxDisasterGyro"
+    bg.MaxTorque = Vector3.new(5e5, 5e5, 5e5)
+    bg.P = 26000
+    bg.D = 850
+    bg.CFrame = part.CFrame
+    bg.Parent = part
+
+    local entry = { pos = bp, gyro = bg }
+    PartMovers[part] = entry
+    return entry
+end
+
+local function ScanUnanchoredParts()
+    ClearMovers()
+    local char = LocalPlayer.Character
+    local hrp = char and char:FindFirstChild("HumanoidRootPart")
+    local center = hrp and hrp.Position or Vector3.new(0, 5, 0)
+
+    for _, obj in ipairs(Workspace:GetDescendants()) do
+        if obj:IsA("BasePart")
+            and not obj.Anchored
+            and not IsOwnCharacter(obj)
+            and not IsAnyPlayerCharacter(obj)
+            and (obj.Position - center).Magnitude <= MAX_GRAB_DIST then
+            pcall(function()
+                obj.CanCollide = false
+                obj.Massless = true
+            end)
+            AttachMover(obj)
+            table.insert(DisasterParts, obj)
+        end
+    end
+    return #DisasterParts
+end
+
+--// GUI (Click-to-Place Black Circle + Lock/Unlock + Grav Up + Movable Control Panel)
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "DfxDisasterGui"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.DisplayOrder = 999
+ScreenGui.IgnoreGuiInset = true
+ScreenGui.Parent = PlayerGui
+
+local AimCircle = Instance.new("Frame")
+AimCircle.Name = "BlackAimCircle"
+AimCircle.Size = UDim2.new(0, 66, 0, 66)
+AimCircle.AnchorPoint = Vector2.new(0.5, 0.5)
+AimCircle.Position = UDim2.new(0.5, 0, 0.5, 0)
+AimCircle.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+AimCircle.BackgroundTransparency = 0.45
+AimCircle.BorderSizePixel = 0
+AimCircle.Active = false
+AimCircle.Visible = false
+AimCircle.Parent = ScreenGui
+
+local aimCorner = Instance.new("UICorner")
+aimCorner.CornerRadius = UDim.new(1, 0)
+aimCorner.Parent = AimCircle
+
+local aimStroke = Instance.new("UIStroke")
+aimStroke.Color = Color3.fromRGB(0, 0, 0)
+aimStroke.Thickness = 3
+aimStroke.Parent = AimCircle
+
+local aimDot = Instance.new("Frame")
+aimDot.Size = UDim2.new(0, 12, 0, 12)
+aimDot.AnchorPoint = Vector2.new(0.5, 0.5)
+aimDot.Position = UDim2.new(0.5, 0, 0.5, 0)
+aimDot.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+aimDot.BorderSizePixel = 0
+aimDot.Parent = AimCircle
+
+local dotCorner = Instance.new("UICorner")
+dotCorner.CornerRadius = UDim.new(1, 0)
+dotCorner.Parent = aimDot
+
+local Panel = Instance.new("Frame")
+Panel.Size = UDim2.new(0, 320, 0, 260)
+Panel.Position = UDim2.new(0.5, -160, 1, -278)
+Panel.BackgroundColor3 = Color3.fromRGB(14, 14, 16)
+Panel.BorderSizePixel = 0
+Panel.Active = true
+Panel.Parent = ScreenGui
+
+local panelCorner = Instance.new("UICorner")
+panelCorner.CornerRadius = UDim.new(0, 10)
+panelCorner.Parent = Panel
+
+local panelStroke = Instance.new("UIStroke")
+panelStroke.Color = Color3.fromRGB(220, 30, 30)
+panelStroke.Thickness = 1.4
+panelStroke.Parent = Panel
+
+local Header = Instance.new("TextLabel")
+Header.Size = UDim2.new(1, -16, 0, 24)
+Header.Position = UDim2.new(0, 8, 0, 6)
+Header.BackgroundTransparency = 1
+Header.Text = "DFX DISASTER // CLICK PLACE + LOCK"
+Header.Font = Enum.Font.GothamBold
+Header.TextSize = 11
+Header.TextColor3 = Color3.fromRGB(255, 255, 255)
+Header.TextXAlignment = Enum.TextXAlignment.Left
+Header.Parent = Panel
+
+-- Drag Header Only
+local draggingPanel = false
+local dragStart = nil
+local panelStart = nil
+
+Header.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        draggingPanel = true
+        dragStart = input.Position
+        panelStart = Panel.Position
+    end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+    if draggingPanel and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+        local d = input.Position - dragStart
+        Panel.Position = UDim2.new(panelStart.X.Scale, panelStart.X.Offset + d.X, panelStart.Y.Scale, panelStart.Y.Offset + d.Y)
+    end
+end)
+
+UserInputService.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        draggingPanel = false
+    end
+end)
+
+local StatusLabel = Instance.new("TextLabel")
+StatusLabel.Size = UDim2.new(1, -16, 0, 18)
+StatusLabel.Position = UDim2.new(0, 8, 0, 28)
+StatusLabel.BackgroundTransparency = 1
+StatusLabel.Text = "Mode: OFF | Target: UNLOCKED | Parts: 0"
+StatusLabel.Font = Enum.Font.Gotham
+StatusLabel.TextSize = 10
+StatusLabel.TextColor3 = Color3.fromRGB(180, 180, 190)
+StatusLabel.TextXAlignment = Enum.TextXAlignment.Left
+StatusLabel.Parent = Panel
+
+local function MakeBtn(txt, xScale, xOff, yOff, bgColor)
+    local b = Instance.new("TextButton")
+    b.Size = UDim2.new(0.5, -10, 0, 28)
+    b.Position = UDim2.new(xScale, xOff, 0, yOff)
+    b.BackgroundColor3 = bgColor or Color3.fromRGB(26, 26, 30)
+    b.BorderSizePixel = 0
+    b.Text = txt
+    b.Font = Enum.Font.GothamBold
+    b.TextSize = 11
+    b.TextColor3 = Color3.fromRGB(240, 240, 245)
+    b.Parent = Panel
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(0, 6)
+    c.Parent = b
+    return b
+end
+
+local TsunamiBtn = MakeBtn("Tsunami", 0, 8, 50)
+local TornadoBtn = MakeBtn("Tornado", 0.5, 2, 50)
+local LightningBtn = MakeBtn("Lightning", 0, 8, 82)
+local RainBtn = MakeBtn("Rain", 0.5, 2, 82)
+local StormBtn = MakeBtn("Storm", 0, 8, 114)
+local MeteorBtn = MakeBtn("Meteor", 0.5, 2, 114)
+local SparkBtn = MakeBtn("Spark", 0, 8, 146, Color3.fromRGB(45, 45, 55))
+local GravBtn = MakeBtn("Grav Up: OFF", 0.5, 2, 146, Color3.fromRGB(45, 45, 55))
+
+local LockBtn = MakeBtn("Lock Spot", 0, 8, 180, Color3.fromRGB(45, 45, 55))
+local UnlockBtn = MakeBtn("Unlock Spot", 0.5, 2, 180, Color3.fromRGB(45, 45, 55))
+
+local StopBtn = Instance.new("TextButton")
+StopBtn.Size = UDim2.new(1, -16, 0, 28)
+StopBtn.Position = UDim2.new(0, 8, 0, 218)
+StopBtn.BackgroundColor3 = Color3.fromRGB(180, 25, 25)
+StopBtn.BorderSizePixel = 0
+StopBtn.Text = "Rescan / Stop"
+StopBtn.Font = Enum.Font.GothamBold
+StopBtn.TextSize = 11
+StopBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+StopBtn.Parent = Panel
+
+local stopCorner = Instance.new("UICorner")
+stopCorner.CornerRadius = UDim.new(0, 6)
+stopCorner.Parent = StopBtn
+
+local function UpdateStatus()
+    local lockText = TargetLocked and "LOCKED" or "UNLOCKED"
+    local gravText = GravUpEnabled and "ON" or "OFF"
+    StatusLabel.Text = "Mode: " .. CurrentMode .. " | Target: " .. lockText .. " | Grav: " .. gravText .. " | Parts: " .. tostring(#DisasterParts)
+end
+
+local function IsPointInsideGui(guiObj, pos)
+    local absPos = guiObj.AbsolutePosition
+    local absSize = guiObj.AbsoluteSize
+    return pos.X >= absPos.X and pos.X <= absPos.X + absSize.X
+        and pos.Y >= absPos.Y and pos.Y <= absPos.Y + absSize.Y
+end
+
+local function PlaceTargetAtScreenPos(screenPos)
+    if TargetLocked then
+        return
+    end
+    if IsPointInsideGui(Panel, screenPos) then
+        return
+    end
+
+    AimScreenPos = Vector2.new(screenPos.X, screenPos.Y)
+    AimCircle.Position = UDim2.new(0, AimScreenPos.X, 0, AimScreenPos.Y)
+    AimCircle.Visible = true
+    HasPlacedTarget = true
+
+    if not Camera or not Camera.Parent then
+        Camera = Workspace.CurrentCamera
+    end
+    if not Camera then
+        return
+    end
+
+    local unitRay = Camera:ViewportPointToRay(AimScreenPos.X, AimScreenPos.Y)
+    local params = RaycastParams.new()
+    params.FilterType = Enum.RaycastFilterType.Exclude
+    local ignore = {}
+    if LocalPlayer.Character then
+        table.insert(ignore, LocalPlayer.Character)
+    end
+    for _, p in ipairs(DisasterParts) do
+        table.insert(ignore, p)
+    end
+    params.FilterDescendantsInstances = ignore
+
+    local hit = Workspace:Raycast(unitRay.Origin, unitRay.Direction * 350, params)
+    if hit then
+        AimWorldPos = hit.Position
+    else
+        AimWorldPos = unitRay.Origin + unitRay.Direction * 55
+    end
+
+    DisasterOrigin = AimWorldPos
+    PrevOrigin = AimWorldPos
+
+    local char = LocalPlayer.Character
+    local hrp = char and char:FindFirstChild("HumanoidRootPart")
+    if hrp then
+        local flatDir = Vector3.new(AimWorldPos.X - hrp.Position.X, 0, AimWorldPos.Z - hrp.Position.Z)
+        if flatDir.Magnitude > 0.5 then
+            TsunamiForward = flatDir.Unit
+        else
+            TsunamiForward = Vector3.new(hrp.CFrame.LookVector.X, 0, hrp.CFrame.LookVector.Z).Unit
+        end
+        TsunamiWaveOrigin = AimWorldPos - TsunamiForward * 26
+    end
+end
+
+-- Click/Tap on screen to place target spot (only when Unlocked)
+UserInputService.InputBegan:Connect(function(input, processed)
+    if processed then
+        return
+    end
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        if not TargetLocked then
+            PlaceTargetAtScreenPos(Vector2.new(input.Position.X, input.Position.Y))
+        end
+    end
+end)
+
+LockBtn.MouseButton1Click:Connect(function()
+    if HasPlacedTarget then
+        TargetLocked = true
+        LockBtn.BackgroundColor3 = Color3.fromRGB(200, 35, 35)
+        UnlockBtn.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
+        UpdateStatus()
+    else
+        StatusLabel.Text = "Click a spot on screen first"
+    end
+end)
+
+UnlockBtn.MouseButton1Click:Connect(function()
+    TargetLocked = false
+    LockBtn.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
+    UnlockBtn.BackgroundColor3 = Color3.fromRGB(200, 35, 35)
+    UpdateStatus()
+end)
+
+GravBtn.MouseButton1Click:Connect(function()
+    GravUpEnabled = not GravUpEnabled
+    if GravUpEnabled then
+        GravBtn.Text = "Grav Up: ON"
+        GravBtn.BackgroundColor3 = Color3.fromRGB(35, 130, 85)
+    else
+        GravBtn.Text = "Grav Up: OFF"
+        GravBtn.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
+    end
+    UpdateStatus()
+end)
+
+local function ActivateMode(modeName)
+    local count = ScanUnanchoredParts()
+    CurrentMode = modeName
+    if count == 0 then
+        StatusLabel.Text = "No unanchored parts within " .. tostring(MAX_GRAB_DIST) .. " studs"
+        return
+    end
+    if not HasPlacedTarget then
+        local char = LocalPlayer.Character
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+        if hrp then
+            AimWorldPos = hrp.Position + hrp.CFrame.LookVector * 18
+            DisasterOrigin = AimWorldPos
+            PrevOrigin = AimWorldPos
+            TsunamiForward = Vector3.new(hrp.CFrame.LookVector.X, 0, hrp.CFrame.LookVector.Z).Unit
+            TsunamiWaveOrigin = AimWorldPos - TsunamiForward * 26
+            HasPlacedTarget = true
+        end
+    end
+    UpdateStatus()
+end
+
+TsunamiBtn.MouseButton1Click:Connect(function() ActivateMode("Tsunami") end)
+TornadoBtn.MouseButton1Click:Connect(function() ActivateMode("Tornado") end)
+LightningBtn.MouseButton1Click:Connect(function() ActivateMode("Lightning") end)
+RainBtn.MouseButton1Click:Connect(function() ActivateMode("Rain") end)
+StormBtn.MouseButton1Click:Connect(function() ActivateMode("Storm") end)
+MeteorBtn.MouseButton1Click:Connect(function() ActivateMode("Meteor") end)
+SparkBtn.MouseButton1Click:Connect(function() ActivateMode("Spark") end)
+
+StopBtn.MouseButton1Click:Connect(function()
+    local count = ScanUnanchoredParts()
+    CurrentMode = "OFF"
+    GravUpEnabled = false
+    GravBtn.Text = "Grav Up: OFF"
+    GravBtn.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
+    StatusLabel.Text = "Mode: OFF | Parts: " .. tostring(count)
+end)
+
+--// Keep LocalPlayer safe: zero spin, zero push, zero damage + gentle low-grav lift when enabled
+local function StabilizeSelf()
+    local char = LocalPlayer.Character
+    if not char then
+        return
+    end
+    local hrp = char:FindFirstChild("HumanoidRootPart")
+    local hum = char:FindFirstChildOfClass("Humanoid")
+    if hrp and hrp:IsA("BasePart") then
+        pcall(function()
+            hrp.AssemblyAngularVelocity = Vector3.new(0, 0, 0)
+            hrp.RotVelocity = Vector3.new(0, 0, 0)
+            if GravUpEnabled then
+                -- Gentle upward float (not a high sky launch)
+                local cur = hrp.AssemblyLinearVelocity
+                hrp.AssemblyLinearVelocity = Vector3.new(cur.X, 14, cur.Z)
+            end
+        end)
+    end
+    if hum then
+        pcall(function()
+            hum:SetStateEnabled(Enum.HumanoidStateType.FallingDown, false)
+            hum:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, false)
+            if hum.Health > 0 and hum.Health < hum.MaxHealth then
+                hum.Health = hum.MaxHealth
+            end
+        end)
+    end
+end
+
+local function FlingOthers(centerPos, moveDir, modeName)
+    for _, plr in ipairs(Players:GetPlayers()) do
+        if plr ~= LocalPlayer and plr.Character then
+            local hrp = plr.Character:FindFirstChild("HumanoidRootPart")
+            if hrp and hrp:IsA("BasePart") then
+                local delta = hrp.Position - centerPos
+                local dist = delta.Magnitude
+                local reach = (modeName == "Spark") and 34 or 18
+                if dist <= reach then
+                    local pushDir = moveDir.Magnitude > 0.1 and moveDir.Unit or (dist > 0.05 and delta.Unit or Vector3.new(0, 1, 0))
+                    local upBoost = 85
+                    local power = 145
+                    if modeName == "Tsunami" then
+                        pushDir = (TsunamiForward + Vector3.new(0, 0.55, 0)).Unit
+                        power = 185
+                        upBoost = 115
+                    elseif modeName == "Tornado" then
+                        pushDir = (Vector3.new(-delta.Z, 0, delta.X).Unit + Vector3.new(0, 1.1, 0)).Unit
+                        power = 155
+                    elseif modeName == "Lightning" then
+                        upBoost = 135
+                        power = 120
+                    elseif modeName == "Rain" then
+                        pushDir = Vector3.new(0, -1, 0)
+                        upBoost = 50
+                        power = 125
+                    elseif modeName == "Storm" then
+                        pushDir = (pushDir + Vector3.new(math.sin(elapsedTime * 8), 0.75, math.cos(elapsedTime * 8))).Unit
+                        upBoost = 115
+                        power = 165
+                    elseif modeName == "Meteor" then
+                        pushDir = (delta.Magnitude > 0.05 and delta.Unit or Vector3.new(0, 1, 0))
+                        upBoost = 145
+                        power = 185
+                    elseif modeName == "Spark" then
+                        pushDir = (delta.Magnitude > 0.05 and delta.Unit or Vector3.new(0, 1, 0))
+                        upBoost = 155
+                        power = 195
+                    end
+
+                    pcall(function()
+                        hrp.AssemblyLinearVelocity = pushDir * power + Vector3.new(0, upBoost, 0)
+                        hrp.AssemblyAngularVelocity = Vector3.new(24, 24, 24)
+                    end)
+                end
+            end
+        end
+    end
+end
+
+local function StepDisaster(dt)
+    StabilizeSelf()
+
+    if CurrentMode == "OFF" or #DisasterParts == 0 or not HasPlacedTarget then
+        return
+    end
+
+    elapsedTime = elapsedTime + dt
+    PrevOrigin = DisasterOrigin
+    DisasterOrigin = AimWorldPos
+    local originVelocity = (DisasterOrigin - PrevOrigin) / math.max(dt, 0.001)
+
+    local total = #DisasterParts
+    for i = total, 1, -1 do
+        local part = DisasterParts[i]
+        local movers = part and PartMovers[part]
+        if not part or not part.Parent or not movers then
+            table.remove(DisasterParts, i)
+            if part then PartMovers[part] = nil end
+        else
+            local ratio = (i - 1) / math.max(total, 1)
+            local targetPos = DisasterOrigin
+            local targetRot = CFrame.new()
+
+            if CurrentMode == "Tsunami" then
+                local right = Vector3.new(-TsunamiForward.Z, 0, TsunamiForward.X)
+                local waveCycle = ((elapsedTime * 0.75 + ratio * 0.35) % 1)
+                local waveFront = AimWorldPos - TsunamiForward * 24 + TsunamiForward * (waveCycle * 48)
+                local across = (ratio - 0.5) * 42
+                local crestHeight = math.sin(waveCycle * math.pi) * 13 + 1.5
+                local curl = math.cos(waveCycle * math.pi) * 3.5
+                targetPos = waveFront + right * across + TsunamiForward * curl + Vector3.new(0, crestHeight, 0)
+                targetRot = CFrame.Angles(math.sin(waveCycle * math.pi) * 0.65, 0, 0)
+
+            elseif CurrentMode == "Tornado" then
+                local spin = elapsedTime * 9 + i * 0.6
+                local height = ratio * 26 + math.sin(elapsedTime * 3 + i) * 1.5
+                local radius = 2.5 + (ratio ^ 1.2) * 11
+                targetPos = DisasterOrigin + Vector3.new(math.cos(spin) * radius, height, math.sin(spin) * radius)
+                targetRot = CFrame.Angles(0, spin, math.rad(25))
+
+            elseif CurrentMode == "Lightning" then
+                if i % 3 == 0 then
+                    local strikeProgress = ((elapsedTime * 4 + ratio * 2) % 1)
+                    local dropY = 32 * (1 - strikeProgress)
+                    local zig = math.sin(strikeProgress * 20 + i) * 2.8
+                    local zag = math.cos(strikeProgress * 18 + i) * 2.8
+                    targetPos = DisasterOrigin + Vector3.new(zig, dropY, zag)
+                    targetRot = CFrame.Angles(math.rad(35), elapsedTime * 12, math.rad(-25))
+                else
+                    local ringWave = ((elapsedTime * 2.2 + ratio) % 1)
+                    local ringAngle = ratio * math.pi * 2 + elapsedTime * 3
+                    local ringRadius = 2 + ringWave * 18
+                    targetPos = DisasterOrigin + Vector3.new(math.cos(ringAngle) * ringRadius, 1.5, math.sin(ringAngle) * ringRadius)
+                    targetRot = CFrame.Angles(0, ringAngle, 0)
+                end
+
+            elseif CurrentMode == "Rain" then
+                local windVec = Vector3.new(0.3, -1, 0.2).Unit
+                local spreadAngle = ratio * math.pi * 2.39996
+                local spreadRadius = math.sqrt(ratio) * 18
+                local cycle = ((elapsedTime * 3 + ratio * 3) % 1)
+                local startPos = DisasterOrigin + Vector3.new(math.cos(spreadAngle) * spreadRadius, 28, math.sin(spreadAngle) * spreadRadius)
+                if cycle < 0.85 then
+                    targetPos = startPos + windVec * ((cycle / 0.85) * 27)
+                    targetRot = CFrame.Angles(math.rad(75), spreadAngle, 0)
+                else
+                    local bounce = (cycle - 0.85) / 0.15
+                    targetPos = startPos + windVec * 27 + Vector3.new(0, math.sin(bounce * math.pi) * 2, 0)
+                    targetRot = CFrame.Angles(0, spreadAngle, 0)
+                end
+
+            elseif CurrentMode == "Storm" then
+                local cloudAngle = elapsedTime * 5 + ratio * math.pi * 2
+                local cloudRadius = 5 + (i % 6) * 3.2
+                local cloudHeight = 16 + math.sin(elapsedTime * 4 + i) * 4
+                local gust = Vector3.new(math.sin(elapsedTime * 9 + i) * 4, 0, math.cos(elapsedTime * 9 + i) * 4)
+                if i % 4 == 0 then
+                    local boltPhase = ((elapsedTime * 5 + ratio) % 1)
+                    targetPos = DisasterOrigin + gust + Vector3.new(0, cloudHeight * (1 - boltPhase), 0)
+                    targetRot = CFrame.Angles(math.rad(45), elapsedTime * 16, math.rad(-30))
+                else
+                    targetPos = DisasterOrigin + Vector3.new(math.cos(cloudAngle) * cloudRadius, cloudHeight, math.sin(cloudAngle) * cloudRadius) + gust
+                    targetRot = CFrame.Angles(math.sin(elapsedTime * 6 + i) * 0.6, cloudAngle, math.cos(elapsedTime * 6 + i) * 0.6)
+                end
+
+            elseif CurrentMode == "Meteor" then
+                local cycle = ((elapsedTime * 1.45 + ratio * 1.8) % 1)
+                local entryAngle = ratio * math.pi * 2
+                local entryOffset = Vector3.new(math.cos(entryAngle) * 22, 42, math.sin(entryAngle) * 22)
+                if cycle < 0.65 then
+                    local t = cycle / 0.65
+                    targetPos = (DisasterOrigin + entryOffset):Lerp(DisasterOrigin + Vector3.new(0, 1.5, 0), t)
+                    targetRot = CFrame.Angles(elapsedTime * 14 + i, elapsedTime * 10, elapsedTime * 12)
+                else
+                    local blastT = (cycle - 0.65) / 0.35
+                    local blastRadius = 2 + blastT * 24
+                    local blastY = 1.5 + math.sin(blastT * math.pi) * 8
+                    targetPos = DisasterOrigin + Vector3.new(math.cos(entryAngle) * blastRadius, blastY, math.sin(entryAngle) * blastRadius)
+                    targetRot = CFrame.Angles(blastT * 12, entryAngle + blastT * 8, blastT * 10)
+                end
+
+            elseif CurrentMode == "Spark" then
+                -- Bigger spread slow tilted mystic ring motion using normal FE unanchored parts
+                local ringIdx = (i % 6) + 1
+                local tiltX = math.rad(28 + (ringIdx % 3) * 18)
+                local tiltZ = math.rad(-22 + ringIdx * 14)
+                local ringCF = CFrame.new(DisasterOrigin + Vector3.new(0, 8 + ringIdx * 3, 0))
+                    * CFrame.Angles(tiltX, elapsedTime * (1.3 + ringIdx * 0.22), tiltZ)
+                local ringAngle = elapsedTime * 2.0 + ratio * math.pi * 2
+                local ringRadius = 14 + ringIdx * 5.5
+                local sparkDrift = Vector3.new(
+                    math.sin(elapsedTime * 3.8 + i * 2.1) * 2.0,
+                    math.cos(elapsedTime * 3.2 + i * 1.8) * 2.0,
+                    math.sin(elapsedTime * 4.0 + i * 2.4) * 2.0
+                )
+                local localPos = Vector3.new(math.cos(ringAngle) * ringRadius, 0, math.sin(ringAngle) * ringRadius)
+                targetPos = ringCF:PointToWorldSpace(localPos) + sparkDrift
+                targetRot = CFrame.Angles(elapsedTime * 2.8 + i, elapsedTime * 3.2, elapsedTime * 2.4)
+            end
+
+            movers.pos.Position = targetPos
+            movers.gyro.CFrame = CFrame.new(targetPos) * targetRot
+        end
+    end
+
+    FlingOthers(DisasterOrigin, originVelocity, CurrentMode)
+end
+
+ScanUnanchoredParts()
+
+RunService.Heartbeat:Connect(function(dt)
+    StepDisaster(dt)
+end)
