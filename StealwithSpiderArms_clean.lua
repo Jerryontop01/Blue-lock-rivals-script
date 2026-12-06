@@ -9,8 +9,8 @@ if coreGui:FindFirstChild("ToraScript") then
 end
 
 local librarynew = loadstring(game:HttpGet(
-  "https://raw.githubusercontent.com/liebertsx/Tora-Library/main/src/librarynew", true
-))()
+  "https://raw.githubusercontent.com/Jerryontop01/Blue-lock-rivals-script/refs/heads/main/librarynew.txt
+  ))()
 
 local window = librarynew:CreateWindow("Steal Spider Arms")
 
