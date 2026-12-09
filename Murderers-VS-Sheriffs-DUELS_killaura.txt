@@ -1,0 +1,3193 @@
+local userInputService = game:GetService("UserInputService")
+local collectionService = game:GetService("CollectionService")
+local starterGui = game:GetService("StarterGui")
+local contextActionService = game:GetService("ContextActionService")
+local coreGui = game:GetService("CoreGui")
+
+local v1 = {
+  "HO==", "PQEQ5oEyvMABFPq6", "ahtO+huokMVw", "YZgwfqbKmxPkEivSJyr=", "C2dyszO=",
+  "HYI1DdW9NF5it88p", "yUX/d0roMlr=", "QK9oz7UW9b+7Rpj4394AG9==", "BZa5/TjARV7=", "8BZDBCVU",
+  "syO8le3x3+dh", "ROlQ1cZ=", "DBQ1NSLdUO==", "1yiuyFJ=", "NVtrowX=", "lmx0qQmmcdFPLRtqnTYG",
+  "uWHBEk6h+ZUufvnqYa8=", "6oe/pBbmxNotgO==", "ZFv8", "TNvFYNZ=", "dxgZPxgFP21ls217YWs=",
+  "Px64Ak8=", "Uwf93rrYw8Er9y/=", "DbviAWN/YDUzmV+m", "vaM+SC+p9701", "M/Pd",
+  "hB9R7/pkqbSQVyjq/xgApVjMge==", "6UsZ+O==", "ZEMF0ZgeScp=", "0WuZNFMo9fbKO+9xnPGpdmpMye==",
+  "vJic", "j06rwxSaSe2jDQcK04+V8e==", "A36iulLxExPmDZq7mu==", "ba+uobP/2aNxEF6JJu==",
+  "2ETd1O==", "q0lQz4zLtmIIVnyxexZ=", "CX+Q80c2zO==", "Pe==", "12AKb//ImJ+yyH7ar1iHWe==",
+  "aY2wBtJ5C9==", "hyvMliBH5W2+", "DKjrQ8e7nzJ=", "sqnkubPpfandAWvd2u==", "J4ZVxTp=",
+  "QWwHVe==", "/XAj", "qe==", "0ID4p3Z=", "Xt5yw2QQB9e3bu==", "o/YiJZn6KaZcwRSVUsk8aFFvWKO=",
+  "+yqBPZPCXag7uWNCAV+SPlg/sxgi", "ZovgmpubkGPrDje2ze==", "ET7y", "zLA077aSu1Vx59==",
+  "wZ88aIVgoyNg/zHA", "a2yV5aInzb15SNzIppu=", "FgozayG6MCr=", "whCeME7=", "raEcjOgL5RPLLZEs",
+  "RAO6", "xYeYXSoklTZ=", "Z4A/o7LWyUndVt7whMgb", "6Lg8Dd/nbre=", "YVb4Xe==", "W6aILeGKMJ8=",
+  "TWsr6pww", "x+6P59==", "SWOHG3l=", "wRpfW7M8//7=", "FjOry2+/29==", "CAyIuwEN8yVG+8VYnQr=",
+  "Kr30fsl9eu==", "wlNTmoJbZmMn", "Fg9E+j7=", "CX8hhH1rn0VaJC4H", "XWb7A2b7sx+NsyLq",
+  "0Arl7vevUO==", "e20RGebNUuWn1e==", "5C4dEO==", "eijeu+7Y", "rjS6i+pBQNbe",
+  "Tn2kgxFu/caZ1fYR", "57D7Li8Ln/2woe==", "y5Iz", "cl3HL0xm4q1mVO==", "saJJ", "IR7GOBr=",
+  "uQhAxSECmdDtUVjhLldyMSr=", "GGWd6O==", "dO8e+6XFOuZu8ZS01RSu", "paelwLyqWDVf",
+  "zHhgDRiJ9v7aryREhvaUce==", "webbn3Dy0Le1D9==", "tSFPZXvanPr=", "bD+CAY8=", "nR2TntNFls2r",
+  "1/7J", "xUICAy+qfe==", "oshxJUUHzfX=", "uKOA1P+OuZJ=", "RAaWeuBKWcr=", "ifGw",
+  "QaL0oKtzae==", "2UonFhrMgDralH+wQRhgVe==", "/6eSkXYOIu==", "eivo9nT/rRo1bTjKAILgoAX=",
+  "WakzGgp5IhhkJSu=", "3il21AnT/e==", "VDVeskcV8Dyy6MrMAxEDbb7=", "lrSumFt=", "9jGtW3t=",
+  "QQhtcKnDEhB8nQd3", "+dPwnyvcEK0I", "nH7fYeBoeKb1AyO6", "s/7fUEKj6bbuzC3Ll9==", "B3qt",
+  "uqlqsm9ni5s=", "UAdcQeTAH0eni3ZUOu==", "YyI7o2P1", "aCDwfpTZsZ+QbHJ=", "kBCUkNzMyVLiJJ7=",
+  "s21lbVNqAO==", "e6U0rW7LlhQv", "wJD/Oe==", "1uhdZHhEtMD=", "P7AgTRZ=", "uWhHcBuN50t=",
+  "yQa5", "+VbiE36Mfu==", "SHnXemo5hykzC6dr5KX=", "mO==", "9VG1Sj5+W/YxqJU3KQzqEqDMTul=",
+  "uWLMAyD=", "zrJQ+B1wxWNeAeOsk2nK/2Fp49suN/8=", "iw8Tkmoztg4oCIo2lww5z1oaCXrF",
+  "Kru6AqJCGY2C", "sLbGLO==", "kIY0upt=", "KM/I0e==", "8xDy9wq9aVqn", "heBBPC3rQKp=",
+  "a8nwtMWVKuVvw435", "EVIBE2UhPx8=", "jQd3gu==", "7WjO/82GTUzM2qu3QqPohiFtAO==",
+  "izjnvHaWRe==", "GclV7hJSCmtakO==", "TagkEPMIwJCvne==", "gfVeTU1yUhXs", "DXeOVXl3pu==",
+  "v5cBBu==", "pHboQOIPpHJ=", "zikh2u==", "jXgKqrExJqElurf7", "hMinB36gkV/=",
+  "jCRgV7aCUB4GzO==", "KTtAOta6", "wIRQAId4gW2YERO=", "3cez9Uzs", "EvqaPUn4mDva+7Ivg7l=",
+  "IMcZsn3usXPmgjbO6UFHM2/gGe==", "yXs+zAJwYe==", "FoXM8kDf", "ga8L+ZvqoDZkJlUHgbl=",
+  "pZXDiXiTXup=", "iAQowXnUIn5GRIu=", "h4+ldZ5FQpe=", "+Wb7Dk+NEVD=", "pSHHWO==",
+  "YFPdobe1YbC7Xz6ifl9=", "BcHL", "d26lDDqZPiq+JkEvXFX=", "uXd5m+61eA+7E1z8hHPJ8VKxLO==",
+  "B6SYCl4oipph", "TkZswDAKBxEMNkS8ogEXce==", "nQQ6", "4hzgT5e=", "R+Gdi5XrqW43N3Wm",
+  "+WNuD36UAlvL2ZJL", "mWekf6t=", "obh2KVO=", "AWNa2DZkAqnNd2ghbe==", "guDzMmsUfBpA",
+  "/4HBVin71378CNDxsqZqG9==", "YOVXQww+fe==", "PvVEDBNiQxWARgv9F9BBpL+trRoNsO==", "NUOq",
+  "uBbni1G6JYn0nNFi2JKJBsO=", "ugqv6vu6Gbr=", "ZQ/OvKtlMEDi2O==", "bDbSY7bvukPG2FPbsO==",
+  "Rmapthu0Ov6m", "A7gymVb3+VX1+VCT", "Vx7uThhUZlJEd6nl3O==", "9za4g1/XsawnAA1s+A6FdjOj4u==",
+  "dRef", "I/42/6u=", "bOObz1pW5GB0L/pmoCgTYWX=", "Rc9muCJSsu==", "TGDr3jWMkdss5J9JRO==",
+  "i8MlRU8BnpDrfg5M/MPR", "x2dMPfrCEvePy2sOhFWjnj294oJ0", "sH+hOe==", "u0AtVKgvNpMI",
+  "gNuQkmJacOD=", "2oMJCWHM", "9ntkz7T1iEuf", "h47pIRqm", "QndiIimxtO==", "Ex9pY+uLY23m5O==",
+  "nSq/2XWV8H9kR9==", "RpCc", "+Wb7+VbisWbBPVvBE3J=", "rrWtNDug", "yjF3/7Wqw048",
+  "AybBXqlWYWIudF62", "kLZX9SZIN/Yh", "qVYzoTk6b8r=", "Yy+Y+DbPb7JLDW+/A3e=", "L/SynCNpzyCu",
+  "PyLMAk8=", "99==", "Cur1dGGe4tsJFO==", "da0ABZ+pihCiEsUSjBJ=", "pJkwIdss",
+  "RINcINSF9o+o4CC1EO==", "0i3lbBPRVCs=", "gTIxhfpYGiSqUFoN09uiF9==", "+yq4PbgqXaPqXO==",
+  "TqzB9Avl", "2qySQ78=", "uWIBAybFEe==", "BfzS", "wXGIByuVaLJUq9==", "mEajRjHoYY6Vfe==",
+  "FfNyfE1F5wK86e==", "A3Zmw9==", "okZtbkbvXUqlXbvG", "O030X1TScfX=", "mxqCJqC5d7CmoxNouu==",
+  "tffIwVeCVu==", "4cW/KVdxuXtok0sTk5ofk9==", "HMHHj9RX0NUcUOBkpR8=", "DWb7byv/E2D=",
+  "4/3XT/TlW8/2u23USe==", "gCXedO==", "q3gcke==", "+ZNFo7POxhLJqO==", "Ay/8z1Z/", "0ZWpCLZ=",
+  "jAqP", "t8pRSobiV2qPJWe=", "JmXOkImtiqaC92s+oF9v+e==", "E3qPPWb6+aX4oVNk", "Q+7gCmQY4Ip=",
+  "Gw/4On1X", "KV+lQ0g+oO==", "hHPFM6VhbcD=", "AVD1E3g1EUCMoVLbJxO=", "93CcEbAK4shGze==",
+  "XxkzxO==", "L+hZhOJ12Je=", "SaywXJ7VmmYXDyJ=", "XBTZ2CssVIbYvYDu3rbIwLu=",
+  "rwwIoV/fLKWXLwr=", "5uLVT5l=", "Rjaa/4Z=", "FPI1tYo3", "2k+yXXf5Oe==", "B8oh8/chYO==",
+  "tCrBkt+UuyFAgx9=", "75xHtQ39CO==", "bsIT6seDAO==", "d3+7XZEqEZvif21F",
+  "GqPC64KAbCOse3RdMDO=", "slqI4u==", "qxwpSfi56IBqztFEppPEgO==", "dZNq+y1tfzOW2ZPvAu==",
+  "wyieme==", "+Wb7D36MXVb4E3qzoVvBPWblDWqaAyv/", "2a+iolNtbDLWoqnz", "GT9OVe==",
+  "qO+xA0MQu+0g0iAin8c/eVp=", "o7LdYa6yolUN22PxE9==", "etGzHxu+2NN8kO6M0IhwK9==",
+  "TiREUrit9zOc+XG8YF/=", "45KTJPBYI9==", "fZIUJlbVYWLUEDZ1Ae==", "VVGw", "8eB+49==",
+  "/qZqEe==", "6ttp5u==", "VGfG69==", "9wewI1x4p7O=", "2a+WPWPim3nNA7UN",
+  "YUnPJbZtoagUdaXLu7Z=", "GKZ9VENt7cE0Y+9=", "YWTMye==", "DVBy3tbt8WF2+e==", "EVIiE36CAyX=",
+  "3shwa28Ut9J=", "0+6mvVsPqO4e", "E2Ho+bbh2lN8Xx68gbX=", "17YtbXSN6A7=", "D2gLbvNodD8LdD74",
+  "o6SPlYD/RY/=", "celn0QdRnbMZSe==", "amvGefzG50l=", "w7LNei3sxl8muO9R", "T4LgGO==",
+  "JkvBXlHJukCms2LM", "/gLw8mX=", "oTnovCy8FBc4w6r=", "XU87D7OWJDgUPFlU", "e0KO4n6TuynB",
+  "AVINP3g7XyqBP9==", "BCaJcczUzcJ=", "YW1zoVvBPWbl", "GJ02dGjbNP1a", "UeEWAVKZ0u==", "zpsw",
+  "iJgbEO==", "JFP6oqZ1gyHLgvOL", "q5gLDIqyN/u=", "saq7Pu==", "SndLGMGdXe==",
+  "+VIzAVbNAyqBP9==", "DBEOlCqxasCU7kd6hEfCxe==", "x0lBH7onvCQYQsPp1gIQC1q154Va9IJ=",
+  "sz6l73X8Tu==", "1Rdki35K", "lPMustY/kyogafxN", "mCSx09==", "caHry1k8", "NQCwimA7ZO==",
+  "v9liUBFD13/=", "usO86R0kBS8=", "ycjmDHXTae==", "PWUNEVgp", "rvoiDK0T29==",
+  "JZqDD21yPvNPmDgsg9==", "x2JcBXxgj/O=", "+LEXU+gnFfNauOD=", "/J18", "LRsVVOqwye==",
+  "ojie6OifmAC3RLf5t6ndJe==", "AQVLiMfm", "+qeGFACgTbv4We==", "p+4610X=", "g5QYBfr=",
+  "/cmsJpgUuIgUP7u=", "Yc4KyX8wm9==", "+a6Cbib3olJ4AVHTuu==", "+bv6XFqMdZNPXvEg", "7GMD",
+  "hAe0", "U1e+3+eRPrt=", "5Tag3EavXk0sJu==", "2h5Hf740OU7o", "XfEzVjqxDH5E", "DU70in36iNp=",
+  "CZYCTGFHnO==", "ydAeGOZ1zFKt+3Qc8eMvehWvxaX=", "jUYVQMpzROlJh7r=", "xTgHn42r4KyvRu==",
+  "1VMV49==", "J+9eQNXp0UjsVnmr8vNy", "5MFE5nJ=", "AlabGu==", "LIJi", "cfrs",
+  "bWI4AV+DAUPCPxE9Ak67DVICAau=", "SQJcRE4RuO==", "gXI4eLtxYrZ=", "1bOOnu9Qku==",
+  "ZhwaTdCf01pbYUuaJanzSTWq", "XaoeDglKM7rmdk/=", "JLDYK8EHc9==", "k7EayVrH2P+nIDIeqbl2",
+  "FGpKK9==", "uYiEYOhpNop=", "X9==", "fxgW+UPTuF8tD3C2", "oxnNox6i",
+  "NCrxBL1jm+2tGz0lF0RvqS10w/DXYPlxgu==", "+XUb7gp=", "3I7PDH4CJyye2e==",
+  "OzVDPdsn43p4TzeNJwtCL9==", "ljBQeI3dse==", "uWNNAyEqDk+NEVD=", "KfQTzpQAbVp=",
+  "hB1I1wf7aO==", "dYAR3WgISKe4", "iK5RDKnGGPfD", "J7olZMBIPmsS", "hnRi", "p4EI", "yIJn5u==",
+  "uhEXXmn7Ps9=", "fFnqYq8=",
+  "X5sBe6nQhek1Zamwp7e1YQFSquzEohsZ0+5Z5MbvpjGh/qmbYNaPIfObRW3howxfgsE0WM4pPKviYpdkqxAgT8zTQzdCfL0+6yZOp4jC3tY9RBEXkOnD7Wue4f+mNf0mniI3gp/=",
+  "EVvhAVD=", "IneqjIM88LI18wZ=", "nrg0yqVTJLHF", "PhfBwlMjPEO=", "vRoFPRs=",
+  "OK5pZLMXmfen+FkI", "Gv86qbMawJn/", "vF3TpTqu", "6S4+Cqxffu==",
+  "STXxluyVa/toBY80cLvwrl1qVe==", "uqgcoZPv+YvYX7I8", "tH2rFPob1/zHIX2FS9==",
+  "u2vtdbEYoqqTdxgC", "CQjfjSQO2PR/AFkSCx+5Bwh2", "Wd+Ayu==", "GYPdGmcH73S3uVtn0LYXHwp=",
+  "YvbCE7E+ozgJJ2Lode==", "EdJ94iFv0u==", "t+ozWqHWiKG/", "yGr8mcO2pe==", "/xc1AYhNN17=",
+  "OeX/I1uVHa71Iu==", "qhNrDvTLrKJxmUM8", "EFvoflPPdWv1fyqC", "9Jv7uFbzvov+k9==",
+  "Q0lXAEm7eQM7Gu==", "i+ubMBezF1A3NN93wT/=", "ZVuDmAVs5rIS", "TdyOXj+BJnBO3KJ=",
+  "9TwntCnndO==", "cycvP7gLPKPRIw41HvX6Lu==", "bvbXfrO03PXD0ixs", "Ai+iEV+4ukX1Y3+oExl=",
+  "NU8+BFT3", "RaCDB5/=", "5+n2yJXyAlEJws8hzWFxC8ckqu==", "YVINPZvUEVI/AWvluWIBPyqa", "OU8=",
+  "LGaTzMlp", "hW9zSe==", "XvgBd2gygvqyDzbvozl=", "VxnOKetvIo+sKWWtKEXWku==",
+  "YaEd+DZWA2IhXFsk", "XsgpNhKai6p=", "1YGm1Rc1xG/=", "4mWz55nS5aTNsCC3qopO8bwX", "PMq/",
+  "BgcEWDe=", "YVVjKDl=", "uabCAV+6Aa+qXyPNsWbYP2g7o2IB", "f1Wm5eO4WivlmLPYO9==", "wKzPry6l",
+  "yRIT", "oznWbD8tsDbB+2UZ", "E+jFOM/=", "GLBU0r3XPqMN", "DWb/P2g7bVvh", "V7x0CxD=",
+  "quNdrmsIf8XfX8ud", "dWHa2vZWm3l1YWCB", "DNIFJzN6CaBOGqxMuIMJ", "8THSlKqxUW3PfoBuiHX=",
+  "0zqVDe==", "f18kX1LQWO==", "mASaau==", "xUIas9==", "vsFidfoM79==", "3ibQh1/TP+X=",
+  "1fD6f8HlhQRWDu==", "1u==", "SkUgBwm+ZIJ=", "YkqwPn20", "kzgrbDjRxTLk3TFV", "ptN+",
+  "AybK2ZUBslbPo7In", "wvVPFKA7", "QRlA4bQmLqhJ", "BhGvJlzEyu==", "6cEeISmRQRl=",
+  "PTqN7U/obiO=", "KVZFEO==", "H667h2fAXsJhFDI+", "GdO+5Cqw", "zLHXiO==", "mRXNo1l=",
+  "EdSQW0Z=", "DnnqsA/EwRdbqSBwGO==", "S5oNAqwFns45RO==", "eFkIxO==", "AzZ=",
+  "XVNFDWLZYag2YVIs", "JVHHAxC/DyP3AyI/Ez8=", "Pcx1", "0psJSBo7EO==", "TvAxbD+U1YGY",
+  "T6D2ru==", "glZkJkPPbi6FJ7UZ", "X5r8re==", "sFjSkZX=", "w59I8UM+TKX=", "ruqfrqJmHf+f",
+  "Y4C0vrRBiXJAs8On0QMq", "3THS", "6uHNxHRok2Ff", "lfGOArp=", "b5BYPW7s5kNrx9==", "MJ4Sgu==",
+  "EbP7dqCwbWg7XWPT", "bIzNoVa4Bfpk6bu=", "TdQyu9==", "+VqisWIBAybFEe==", "xr+PM2Bwx+r=",
+  "KSOp6ID=", "EBpk18z992UGz9AwTCs=", "WXfU80EJAu==", "zQbaIfoy", "RsOkv05qP0J6",
+  "7XLrQJ8POTIHD1i5", "LFIjshrq3iIy", "lBh9+l439lT6xvp0Ge==", "n/52", "OGRbGlAB8xAr",
+  "4mYEvMG8i1FHlpM6ep+X0kr=", "4o6umDCU73Q5CBmYzWyCSu==", "odYtVM8=", "bIUyTKZ=", "RrHo",
+  "cB0A", "IkWbau==", "+VDGGjtS", "wpji", "jpuZoshXK49=", "fwzU", "jAsj0b2/QeZ+Fu==",
+  "u2RnH+dlZmVzG84itxTOkhkW9mO8yDME8DSDcoX=", "O9ba", "whNmTe==", "ysEcscKatu==",
+  "uiFF/u0o4oOW9KNyxcDj", "fsKQi7EfIASO", "SmZD5u==",
+  "QX8Xq1qLGFRItZbf6Im8g1ytUPOBSF3PHpkBDdx3kp11LDexlYOci9MJiDfR9E8aNWVMfU+XG/qYZaXZQC42SpvimQ10VdUgBjdzWULewgXctviehzQbwgbdkU2muOPTCDu=",
+  "hwYVv9==", "sL7XnvZ=", "QJMJlM31", "lTOdJV5Z6Y5xTLm5", "3KHo/0Hs",
+  "eafBcM5l0LVnqvBv1GXc8FF6LntZNiN6OsX=", "9sKgD7l=", "Yp+w6qAvXujy", "B38ZGu==", "vwlNQuZ=",
+  "fa+LgyHhYl+aYi6tXvO=", "Be4EGIvKTggY75B8S0NG66k4a7e=", "FFAfUJu=", "uqnuuq6c+UbtfYgt",
+  "amttjA87uhu=", "qdXm", "swANZ9==", "IMjw4A2gnu==", "pk8pZXfqQFSLrfNm", "DWb7YVqhXyv4fu==",
+  "FaIFavYug9==", "XFnC2lvddyLsEyEcsWl=", "FnANiV7zAe==", "JlUu+VIhuqEbPWPxXZt=",
+  "EpJd0PpUAwD=", "cOKe0p5mUO==", "gVskPvPS2zgpP2l9", "6c7a4e==", "zHmXmaTDGwUC2FWhC+92",
+  "R5lG97t=", "w924JBu=", "7bN7D8cJUyt=", "Yd3aQJLG/Ven0oOfInFq", "DZr4byqCPqv1bDNUE9==",
+  "6/zH3sjYnkGLm0E6XZfwOu==", "u2+KExg7DknqP2u=", "K6/MWRbC", "gQ+p", "7byxKIr=",
+  "kYe90xB/r0DH67+L", "LBma", "xikWGi1x52VnGe==", "gFN42V1k2a62EFNbDbJ=", "39n95Nq7",
+  "+2tzkFojFsmqWO==", "YYs4X7PGPqC1oWU5u27=", "buDFtVs=", "B3phWh/B",
+  "uk6qsx+quWI/Ak69o2g5Px8=", "yO==", "na7jc1GBaLKmGHE3mi5dHO==", "oXet3WMlge==",
+  "Tb2fBeJXFF6mG/oo2etubs488Mpd3KMXkO==", "4TT77RAuMCRbx/hsrxO=", "dO==", "yID3XGYeCys=",
+  "+g+0E4aXpvqHA829acZd0u==", "EWqgDiEgE7bUEZgF2be=", "TGu9b9wU5qFRUYdtUVuL", "U7LyWm/qSh/=",
+  "Sevdyu8=", "xSVlD9oM/L/=", "9lDuCIIQ", "tO90cay5IBOQ", "JFltDl66YaPu+vvh2O==",
+  "hZ/GiZOzOY1eIR4IWgML5iQrX/t=", "75Duckhei89=", "FGZbCh7=", "yvY/2ZljCyO=", "SjVqyl6nSo9=",
+  "t7z253bx7MvwZrpphxTX", "XaN7+qNgEqPLuxqPs29=", "RlY40ViO", "invs", "iGYs68tk",
+  "+bC3dYbsY7X7YFE+dV/=", "/RcBMQ7=", "Qlju6x4WwVfJlSJhCJgJXVPCKRZ=", "EHh+hTnXWle=",
+  "dTUkQIXS", "E219s2g5", "ZrxU1Pd+t6KnldBE4XUXMw8nyHWu", "v/vlAq/8", "MPmCgGOFYe==",
+  "m2P/mxvJo3q6AyUcg27=", "j0JRYchDfkikW9z6Y5MhAlt=", "RtDQpgX=", "XWb7sWLCXV6Msx6l",
+  "a9nCxWr=", "bC+Sd2qcqw27TrjwyqJ=", "RLZ1uaPju484DOuHTN8cDgxsYFX=", "C6EJGgt=",
+  "AZHDsluUY7gLmZ6Kd9==", "bWvCEZPMXlgpo2Ll", "BtOqqe==", "/pHcX7x5x+RdilCdl2sQM9==",
+  "KhkHhYe=", "BAiP5z7hRcOILtkNVGt=", "PkeUDWg1oigadxboou==", "I7VvMFzjMfb2SB/=",
+  "kVhbdConQH18gmRld3fG", "hGRBXe==", "JTcMXzscq7XW", "m3KZp8HaKTX=", "Dk+MXe==",
+  "E9tvD5ow7e==", "n0yVSsBpHNlGWeezbu==", "YWVxBOmx", "LHB8", "Xyu84H2oxuO=", "BxWOJZe3Rs8m",
+  "ZXOlJLl=", "PlLGblCk+yUzd7NCDDO=", "+pqut3ZYm+KkXeNcvOp=", "jlgWtXX1", "uk6qsx+qbVvh",
+  "DE72fb3J2XGSqpt=", "lmiKhsTdmOobB+kD", "dCvbcuNJz4l7QpCR", "mZPHmYe7+knVXa+lPV/=",
+  "XabldbgYmDIDAxEm", "Lhjn", "UrAAkylS0pP9B4BghljMSmY7Nz9=", "b4iqyYIUi14Mgu==",
+  "dpu/u/6OZS8vw6p=", "YyNVdxXkPZP/siNudks=", "5btv", "Uk8XPce+", "6W6MnrHC",
+  "uk6qsx+quab7EVIB", "YIxGLZ4MfVs=", "dZvzYDUaJDpUsDUJ", "q3LgFNUQ688QU9==", "9zEUwXl=",
+  "FhV7ktJh", "MHBkNPl=", "Zxt2", "+Y6y+kP8dVL2faPd", "dAVSft7=", "uaEgmVqGX28k2YPTd9==",
+  "uyqBPZvFEVqMAO==", "1o9O", "fAfTI9GXFY/=", "bVUJDZZWEaO7u2LzAu==", "bFqCsbDigUnxgFstY2t=",
+  "aJjYl70tL+t=", "5bvR", "gAZF7Tvg2ZGfV4DEWJw5pMBr", "dxgn", "ffJN7tsWNolLqUYAg7EyV6LzRO==",
+  "pUWf2NZtfRX=", "/R88s9==", "6LqI65LQOnLL6O==", "uMq/uwO=", "hAEkdf6rhmX=",
+  "KeqUkibTOlNaZzki", "b+0/gezjIgoWytg+y1nYAO==", "JzbJElqZgyLVJkD7", "dFE6XUvB+2PSovvcmxp=",
+  "ISjh/zU+9OT7zY9hFVX=", "DV1qdDqufvqZPWCt", "Vr1smpO0jhaInDsfWgs=", "Axv6bvbyD7In+ZCh",
+  "e7E/1dui5Jo8v5cJudu=", "bWvCEe==", "9wsJTKN+Ue==", "7dp4NFr=", "M1S+mRyT5L+P",
+  "Vy8ntJ2XcvTckAD=", "hXiy", "XdpajbGh6P7rL9==", "mqjWNXMulWRSXR8A", "kRQIVTs=",
+  "3TE8TFYPjb9=", "HWKa+9==", "oGag2cNRkALs", "PYbxPWL8syP52aCuD9==", "fxnMozvmYZvdoqqaYu==",
+  "zxu7au==", "nzGkSafys5jBIe==", "xbv17O==", "PkqFYvCY", "JU+TslDWDiPHXiNWDe==", "fUkZ8ou=",
+  "aq9xyUk0", "E3E2DWUboa+6fvNx", "tgIxSZ8WlNXb", "nxYeRNO9vwoGeTWWo6piou==",
+  "cU8rl0GU/fjtvxgJp3or", "Pl1ouWL8+3PMfVHFAqs=", "NZTaWUVVcDe=", "NMidNjku", "7wUp",
+  "qaUQTuCzFMdJmPMoylnXbCY+m5sXLJt=", "gZZpPswK", "nPgFW95x8xBCkSJ=", "OOY+cuaBKIK35Z7Ln8r=",
+  "ui6HDDpiXWuLmzNMdu==", "m4Cq", "pxKU6/RVrbfvXImeEO==", "8CPQ/T5ciHZ=", "hYXgHCmLwjZ=",
+  "tTBX62AH0cAWSfEI6k7=", "dUlN3hGtfq/=", "1UILNccD9x82se==", "CvDHZUfP+Elr",
+  "HjkEfTHiHO5rku==", "PMgc644nERJ4Efhf8jXCBrSi/e==",
+  "K9qcNoIzKTwCOy7mww9j6VcIwWomFrcpULqOBu==", "tI7GFNoSycl5tNhsyCO=", "bZ/TLEftM1y73Jt=",
+  "n38SrNmAOwe=", "IOO=", "30UbkPxye9==", "tZkphT/ov69KE9==", "Dhm3UhaH0x9G5dTT",
+  "dnskjkJ0/4Ioju+Y4/bxVe==", "Y3JUEVgdbDXUYVEq", "ZPVOfJZ6Es8=", "dyvtAZr4AxgkPkbisyu=",
+  "+Wb7ux+7XyqhEx+q", "qMZ2ZgprAJCu", "i7xbGVsxAWyEAzLcA32LnO==", "mxEZba64ox+i2DUSmVl=",
+  "Bzr8bAl=", "nUNP", "GMpfYe==", "A1Ixat3kXsJ=", "A7PpfVEmdUPG+ZqUo7D=",
+  "DcPH1/99YT2O0IcyvO==", "Ys2CW5o3V07=", "lGeuYE/QHu==", "uxvQ/ZAwoeU1yu==", "u7P4s2Uq",
+  "DUtxq3pyLZt=", "Kr9nYEZ=", "o8kBiS7lsVMt", "xUI/P2t=", "C5jZKlyywBu=", "5vbP", "BnLaA3u=",
+  "/YAUtPXFfgrh9pQ4", "O6YjHCElAfTNp0TObe03pe==", "wFhJJ7CB6Pt=", "Bf8Ur0ZQ0s6jtsPS", "xiI6",
+  "mYh26tA2Zu==", "flUKsygigq6s+3N62V9=", "NRK+S6Ib", "XrvkNVjRG9jb", "gb+xu7bSEbvSYWCibD9=",
+  "cROo", "s+6JkNrFcgqklWLFrPX=", "KKYrk6cgZbp=", "YwqXgzdhVyaZ", "fSWM9bpN5fWO", "gVe6",
+  "ba+8+xPHYbgJsD9L", "wIh0VdZMKsKv1PD=", "ljJbwwLf", "N2jArBC5UIu=", "YaVYD2jXjpr=",
+  "pi22y604FO==", "EyH3Jxvk2F+7fZPhAO==", "XUCaYUPuAU+/Jq+1b9==", "htOgmd95FUO=",
+  "ySx+uVc6EXaCWCmAPQM6vu==", "Uo4d3ZI+pwg4zbe+Hi+eGPMEFuk6JPVIKOoZIC/=",
+  "3QiaC9v4D90DznoenyQSNDsnhFrliZRJ+9==", "P0wcTgNg", "voD5IYoT6wriLGwK",
+  "9aD6efe1Ru6cDYGnN0/=", "ZrX/le==", "lkRDzukwAO==", "1tIIJr5Qk89=",
+  "Fdewlqrph6AkuzRVBVX4bNkD", "3IBKiZ4meDhZJTfQx+Ap4rzEhu==", "O6lS+e==",
+  "m3bq+kPMDxNhJbvbmu==", "+7UpbZ6qf3gzg3CH", "js5oOyys", "ZO==", "LhvQPe==",
+  "+7qyoDLzXyrks7U2bvD=", "X2IiP3q6u7r9bqP6+y9=", "CnMk1O==", "GuVe", "EhU5ZyNCR8r1wAr=",
+  "Zw9UkmzL", "gZPUY3PlPyPosyEmEie=", "791Re/fome==", "T7VG", "XSwbr9X=", "Ca1r6UT7OgfSQWoz",
+  "nsn24O==", "EzeCS5IVUmI4", "byNkED1Cm2Czdbei+ke=", "62TJ/PrwAbAz", "787dePA47PZ=",
+  "isoZFh6GQO==", "R1dIlg5G3NZE4G0H59==", "JknU+2b9PV+M2lL7fe==", "h7UAOFUbCe==",
+  "T4mwIfTv34gNWE0ahcqFJNu=", "ztGxJE7=", "oW1JOU9EDUyRuQV2cY06", "f4KjoJr=", "tO==",
+  "Zvjfae==", "PNws449=", "U6JJbY/LwdEy/w7wtUinVe==", "MOJ32vFsO3KM", "dzvsPb+6J2LBuF6wuu==",
+  "DQs6YJetWODb", "DsEBpuE/", "I8YoL9==", "LPzqVShF", "P3pf6yIQASr=", "ecKT0eZgpURhBe==",
+  "vgBbl3bSbxyrCWF0Zns=", "xGSp2XKh7KOODsvFnW2F", "oXX8E/v9RKu=", "NJ07Ru==", "DX31ze==",
+  "eySeAPEe", "s2OidUD4XlligxbsPu==", "wjCRRu==", "17zk/110", "yj6F5akJ", "Wjf5Wj+ARO==",
+  "f1nXoBO/bab26Hzc5cL/Xy+nw5SoF6nXJCOgLbcG42vHfqylPhAO0aag", "s+8maxxpT9==", "lJ/2woA3ApJ=",
+  "PzQQXV4lY+di", "+0kuOHp=", "HxFSDKH5bdlD", "KgqV", "G0d3UX62StZx2e==",
+  "6AJNcUC1IZSGiyyon3KCmu==", "DqEHgyE6babWs7LP", "3CmNr9==", "XF+zd7PTdl+3Ey1idZ/=",
+  "/hg0do/WXI+K", "d5CkGBeUF0nsrcZaFe==", "+Wb7DWb4EyqFPu==", "nZuG4u==", "U15h8YzMbu==",
+  "YDs1+DqiPDPTX7UzPu==", "LA9mmm+W", "y9ZxwqX+1u==", "ehvPJu==", "UF3YpbFEWLZ=",
+  "+36NEWqBP9==", "mZr4Piqa+bn62qP92yr=", "XjxmGvdtr5l=", "e22rb1LTTDBX",
+  "+UTLzE2Bq+dFD9rMHYIr2jsDHIV0L4p2LV+EWmRm", "r2dZ", "X4jea+8=", "UjUDbOVrS0n0LCZF",
+  "KQ7c69==", "7gtxf2eDzkDmjHjWRDxoke==", "axIoYjHCpZ+QTlS8", "uyk7ki8=", "kk17x+lTR9VIEc/=",
+  "bXARG9==", "Ax68Xkp9fvPM22CV", "TRWi8+/xUeDo7O==", "HRz/PrCLLqfB44u=",
+  "MpD009BUiVY5hFO/tMAD8e==", "Ags8N2ydE9==", "CkBH", "JWqhE2PGPF+NEl6M+e==", "nB8ofu==",
+  "bBpr", "U8QilqsMOBQp", "MvF399==", "fyEaJYbGglPDJ2qZ", "9hY/", "+Wb7Y2IUXWD=", "L1Hbg38S",
+  "+AqsGoBwJ9X=", "aQpI2Wsbawu=", "YiEKsiYA3Xl=", "10JsyrR/Fous", "XiFj5u8wVu==",
+  "+D17DxbSXk6Wbb6bEl/=", "mVyTBFgMDED=", "9gu+dxTh7lB3", "uabCAV+zAW1yo2EYP2g7o2IB",
+  "YZu9dYn2YUeiXqCN", "r9nbHrpxMhO=", "4SV5jdSwQPB3", "K+Ft+oHehK8=", "UuFr",
+  "8k5mJVyTdZ1m5gONj6TF+/D=", "n2Qnt9==", "s61JwO==", "DzzE", "MSKfZUt6BoJQ", "zmTtB9==",
+  "H38MPVO6De==", "o6I3jlBPgdu8", "oJyPA0BEvtOVnP8F4u==", "+4iALTbomJbP",
+  "1yGojkEQaVOqEvI5RHj5", "si+c+Yn2Di6Y2y/4+u==", "2Uqon2t/sO==", "GGilGfJ6v8vDjzh445N0",
+  "2itRvz25CS+qJZAn", "O5x6cu==", "vPUwrr3DWQ4L", "E8+vU9==", "FLnDK2Jfmo8g", "DVLNfu==",
+  "6NZdScrX0ZmY", "jTkk9Dcexu==", "FiFnbdiCR0J=", "cHThDMp=", "rR8k3Ezv", "/4ha9gn7IKDM",
+  "ocLM", "cEk6toZ=", "l+eDTixk+RU+Gkjv77PXpnUAie==", "Y76yRxcwJk/FiTmidSjYu9s=", "l8o0",
+  "3ZdXR67WVHHZWil=", "GI8OZOrwTLdlyc/=", "Pazp9T+ZIks=", "iKDh49==", "0xa9jWlhDr1PfRtRC4mQ",
+  "di6lvpxmF9==", "Q0YCr1L9EUQA3u==", "5ems28ThV+Y3X9==", "yRz5UA7=", "jkZv", "8e==",
+  "YyNMJZgFDbPnuDgG", "LXPW", "URUKCvXhOu==", "uJ+9Ju==", "DWb7d2EBAk6qd21lPxNqX9==",
+  "zjTkmbK3hOJ=", "8lBZruVkVMSl6H10wSClK09=", "Ts4hdAX=", "zXnz843h", "jbg9mGULrLVU",
+  "+bsAJu==", "yXznrHjIx7Z=", "eGwc", "RfqDA7mZwzaBT+nwge==", "x1I2eNEgD+bkl4gEmc8=",
+  "IgmTeD32Q63Bgu==", "svw1fCbuK5z/", "8wUksn0diSO=", "+76ws2EdXYv8fanm", "u2g7oxPNEVD=",
+  "ZmFuQcsaa+T2zWItyKT9r85JGSZB", "9MbyeB6S5Wukme==", "TH4ziTtJGu==", "gBPjpQQu1WD=", "Hsmb",
+  "6kVqHMfQDu==", "/paS6QmiKdwYhvQjKfu=",
+  "GgF32MtSCVGcdzABTAHQWPB+C0XPH/r2I3O6L5CL+/EnRZMs+FaJWLdfNI3qwzSctANfpSEAhZUchQsNbnvzdmOJpRE6+mWgM7rpdYg4u3RdzAXkya4CQIt9ITH/NGSSXxy3v2X2/u==",
+  "7G3W7ZJr", "nB2U40erjd7=", "Z0079zQ+tRt=", "fxHrdip=", "3Xh1fkCP35e=", "hf5oiR7y",
+  "1IxQt9==", "ceKgllzWyiE1OI53", "5LI4BQmXCwM2E/9=", "7pTz/u==", "BxXEgaLtG3s=", "zIPUN4u=",
+  "XozS06ulGO==", "n8S/KKe=", "87rajK+k5i3H", "wYec3O==", "kuGI0/AJ", "nIdOq89OmtO=",
+  "xPMgZu9=", "sY04/Jh+6m7IKKIyt8fLFSioW+eri9==", "K/m8O9yJddINCKu=", "zfLZaZ6hOe==",
+  "hoZ1arO=", "1X3fzsO8P6N5PYyljO==", "8f+V0+t=", "LgR0Ww9vHJBvF/vMRRBEQu==",
+  "QnXsa0Bno2ZGIVni+V63F9==", "jrVBAR85H5PvH/YLsu3w6e==", "Il9M0/FM", "EXJNJ+eTQO==",
+  "uCiAR1e=", "PpIaMes=", "n8O7ogp=", "/U/6hN8y1Tiy8WSS/l7fRp7cf89=", "4F45hQl=", "iP6Yn8dM",
+  "YZEZo7Lod3CsAx+n", "S1Ph", "urv0bRx2Eu==", "xUIHPx+NEVvhAVD=", "FwVFMvtI7xu77Cu/",
+  "XlD9JxCtsWgyEVZ7X2X=", "r0JQ9qi6/h9=", "8AFnHnX=", "fweGdFjwa0e=", "EygMDFN3+Y+o+yq6Pu==",
+  "Lq41aYWugWJUBLO=", "iit+zQH4NVyvDYin", "pt7Ap1m8Fe==", "cdyrXQ0Xze==", "Gwgu4ABWrm+BAfu=",
+  "P+rlWJj/Zgs=", "zPEXLu==", "Qgu2", "A0vEYMlhJbeOFTd0", "L/ijx9==", "ffaEYDVZIkOH",
+  "gt1VM8O92u==", "EkTC79==", "qLHEsCJRGR4w", "rDPTOmZ=", "98McCZDoP0Z=", "yV+FrS9a",
+  "F+vevg4mTjdd", "yttJUEAMv7IH6e==", "udJ2z9O9QlkjE6yz", "+ZEGEivFmDHwEvNToy/=", "AybtEe==",
+  "DV+LP7bCg3EkdFlWXbX=", "y0q54EVjm1/DZwE7", "5+18ijZ8qSo06rZ0mh0sUrFtdQSVvXY/7sElYC+dRLRG",
+  "59==", "DUL+", "VZ0R", "ZFOoWanWRt7U+9==", "/FHM2GLW39==", "4YHXpHXBw0lnEowKNyG+bGaaeu==",
+  "+R00LbyhzmtxBwOzls4t", "CeSRaip=", "kS9qVie=", "XE+Xmle=", "RXcHO9==",
+  "tvQaTACWH0DGpftfVx1RYy021LRVTjd4B/Se", "bybFEVI4J9==", "fYLSaqwPFs2LR+Kk/LcMttn1",
+  "uWI/Ak8i", "pzLs", "x5pwFaBV8k/eQv6VlO==", "B8zS6o4CA9==", "9bc9M6nBXW84EIhR/hloyODkdO==",
+  "ZnD414NaoAGhZyz6xfAi1u==", "be5BvcZ37g+SKu==", "V07e", "D//kfKk6Ff/muPiq",
+  "Y2PcgFbCJ3+JD36G2O==", "5eYjR/69Qe==", "u/Y40G3aB3PhGCGW", "bZLhgz+4ubC/EvZ1", "sWIBsWv7",
+  "JPQeAu==", "oou9oXZz", "zMbOPO==", "MFgRtrrM2/bA", "Oj7rLO==", "hO4xwPDFeiZ=", "berWfFe=",
+  "mf7otWv+", "9OS8re==", "b+lI2W9pobPg", "DWb7ExnwAyqyPDqBX3b7X9==", "xYpxcut=", "+WcAHu==",
+  "1kqAP9nS/kOh7EGSkft=", "PvJ9Ea+4bxEi2q6d", "EkyiXP7oEO==", "jmBFLqegAzQHCu==", "Q32kwc8=",
+  "8NS+IO==", "gOfUwe==", "st4EMt8=", "2YPnmVbxD2ZtsWEVo9==", "r/VuOK8=", "NZP3Fur=",
+  "fvvm3dsTi9==", "cP/Y5bm2uyZ=", "PrOAYsZl", "TNI0JY2qK8Ca",
+  "McAPtI69eLxgPAs2b8b3Y3UUdm1JL5X=", "xEu6", "XybLE2q4Pu==", "Y7NhYqvbgxnHbWHn",
+  "YZOff6y6nKl=", "t3MffK9=", "vIo3QO==", "bWif", "j5HfxV8RNar=", "e4CTcGLuTYaWQe==",
+  "vH/7wc+NlL9d6XwRRFYtxyr1zfU0/GU/6nZ=", "pAeUqbeDH6wD", "fxIWCB10YDD=", "7BTjwjclMl9=",
+  "FiMTvNsiaIr=", "dVvLsxCvXbptPab/ou==", "Y+m8d/e=", "YRfPq9==", "mGZGKLr=",
+  "RLBwZ1hQDMlw0XldP7HfaMLn5vD=", "mYlzZMkFfEPbd3g00ERyHRzdxqnzLTu6IQpq", "UDAo", "L9pC5WQf",
+  "svVAjaZVHe==", "YWxB/3X=", "mOGD2O==", "6KgE5thz0TJ=", "smq4", "w7K1bvkWCu==",
+  "tHBb6NNCIkRj2u==", "f61aSwncA3p=", "d7vdXlD7Pz6DDaO9P9==", "uk6qsx+q+36MXV+MEWt=",
+  "AyLBoU+pbFqnuW+J2lD=", "qzaScMUw", "TPy0+rpv5eB/Flehrn8=", "BhHMbu==", "2q09em/=",
+  "2OMaWJ0LjO==", "oHXcOCu=", "gip2Ru1bk831wMX0EwsiYu==", "eFcwzVaqvt4nNe==",
+  "q/3+5y81ivhRAFh3Fu45H3FfRLf0eZtbQje=", "gVnDVWOPDUgdzO==", "TZeWau==", "BTg2/t1p3w9=",
+  "z6+X7sp=", "59HvuO3Bdm3p", "Fc8/lsMVGCs/", "6gaI19==", "Xuy2cUD=", "Sx+2", "wDiIU/t=",
+  "JFzVc/PflqU95rl=", "1RXRyxAe1nJhl77=", "enrk1+DQe3D=", "9wIt3e==", "hNm0X6+cwa/=",
+  "uk6qsx+qDWLCPVb4", "jnkWercI", "kubLWxGGPoavtO==", "kvjR979=", "YVbiPWLDDV+H+a6qPkl=",
+  "iLWtL9==", "6AuqO22jEQSv", "JOfBfJMCvAz5njGMRY7kLYkjdBgXO1FFser=", "W9xNTg4j1kSZ",
+  "/cMgdOuAykEagO==", "kgZVnRMD", "mu6Va/LhfSWV", "FRY4+hOgikSPLdkEYaRj", "AVIdYYbpJlPYfyPC",
+  "QW3oPR4b", "gCQ8S53p7bVYS0gW", "Fs2ZlKndSPqHPpmtyC1ddu==", "6BS91bs9L5nZ", "1U3Kxe==",
+  "gJQ0w9J=", "XV7L2a+SEY6Ndvp1oas=", "2T+/ppTlshh3zpe=", "COtwM4Z=", "whlWF9==", "alhGAF9=",
+  "ynGaV+zLzf5V", "fmh7whukhQhqkETXXlKKKu==", "A2NGEzPcfzeW2DUgEDp=", "zbEN", "3zjpfyEM",
+  "j2vUtfWdLsuACFtbVz/=", "MyQtUO==", "4zuPF6Qezvt=", "vkCCse==", "bdK/",
+  "uytto7Ndbb+Z+WIJPO==", "b4PAaNB6ooi5L2aTmwu=", "rSljd9==", "qIXdocaT5HO=",
+  "JW6/DaqvPzEKA26yD9==", "b3NdoZ1mPbvtX2qBuW8=", "wQlyepEnUOPZ540mM3cgxfdy", "Kp2uK6ri",
+  "SUCFZboH2eAn", "e2tnv3dJn6W2OCxkr4BCSu==", "0PPpRjHinP3LKvoK3O==", "OSVPHW7xtH9=",
+  "FFeV6aHMnr8=", "jU6nTu==", "Dv+cpFHj", "Qg1p58u=", "d21iEVvBsWD=", "RGvn", "XIck8e==",
+  "GGjZRu==", "GBizIa3Th/Vh1IMIDQoO89==", "gSZM6Et=", "T7ZtRYO=", "ONE9IhO8",
+  "A2bv2lZ7si6HXVUn", "m3JWXlv/YVvvEVZtou==", "dan9sk8iuxqDPaPcJe==", "+/9F5FZt0wtkd9==",
+  "kbsHE7eSErXy", "WqnN54iASnt=", "oE0LgKm7ZE/=", "EKYo30KXcAdYjrZ=", "QCaZicBxLhsDBu==",
+  "u2+lDWbFEVqMAO==", "JqbqfzvwJ2v22qqW", "e7J1kdeslemOAci0Lzo4", "ulCcoxCaPWHnAxEgmZt=",
+  "+lJkE2E6E7P8ADCnEFX=", "+ZvWsbnvAvvlu2liAyO=", "idDk+JKnyif+u2qqEe==",
+  "E8VB/0vuH4Ne/LOcrAetZ9==", "3thY", "iw+HNEs=", "d2EBAk6qbVNqA2bYPx+7o21aX9==",
+  "/y9FgjhsMGl=", "b21ho21lu2g7o2IB", "EagGflHZE2t1fyHd", "YkE1EaNudqPh+FJL", "r9==",
+  "dKF0ojJ=", "KT7VZVPhxO==", "a2K1Q6Kpbr1p", "/S0LpLmuEn/6", "Wo1MAT8P8ju=",
+  "/jyXvl3f+7fD83b4VO==", "SdwFLRD=", "YkEPYbvGAFgPX2EsJYu=", "BYeI", "NYiLO3vUwu==",
+  "mzfvu9==", "+hcgvMCbcu==", "mSU7", "dFn1uDEJsqPYYi6mD7s=", "V/gN", "LMx8LpMkWXw87QWFn9==",
+  "JPOTg1drXKxt7GtsDESvJF1k32XJDu==", "EVvio9==", "oFgSgaNSPFESAlvpme==", "wYCjuepV",
+  "3wPiYve=", "WENY7eUdzu==", "lBBSHhD=", "KNpmSawNi0v3Xu==", "o8IunV19xahEZu==",
+  "S04BhYVdGJPF", "s8Az99mT", "sDEGDZIxbxN1Dz62", "XNenZHRbaWcc", "ADLvXZ9UElvJJFEVYbl=",
+  "JA3t9nyKW29=", "8T+TxtucKmG0CPu7/VuM", "eoiL2e==", "SlvcapGu", "5frIfO==", "C8zwEOmJ",
+  "AVbB", "AFP5EWghDq+6Evl7", "67eVnHydYsO=", "avYI3Q7U", "irpD1skW0bTLoH+UQ778ae==",
+  "rT5STTjIHBA6Z9==", "udm3yC/2pryhPXkGXZhUFor2", "L76cjtm1", "rMNnJq8y",
+  "+zPxoqgkJk6FbinWYe==", "PR7ljYsc", "cWR0fMoocHe=", "nnXFd79=", "eRckT60AgCsi3FX3V6EjBe==",
+  "dkvTdlEKgzq/sWv+", "vy3N+IDAFgST54e=", "n700ixStKNp=", "JqXWEZPGDvgxfZrkXu==",
+  "AvRx1aw421s=", "32dBHTMW+o6rpJ2D", "6xCu", "C+ljcsCppaz929==", "M9XBID/=", "9vPjBIW+6ztM",
+  "+WqWPb+NXW/=", "NAvBOl9=", "OEb86/X=", "O8R6XH+aOqp=", "eXnVouyh", "bLYPf0EQ", "/dvXpPl+",
+  "oYbsPWL/gWCcbZ+a", "SKtp8ySjwKD=", "cPEgmcOjVfvO", "YVINPZvBo2UNEVqMAO==",
+  "FvD55HtnsU3sPxriX5WlNO==", "mDgTgDqYXVN4EUOLAu==", "luprde==", "gaPFdy1Hd2XWYYvt",
+  "ReiyN9==", "m6wUt9kdS8/=", "XVvCXaJ=", "Qe6KEe==", "E03mjDSmLBZ=", "pSmHSbR5",
+  "PDUWbZIVslNaXlbdfu==", "36Zc++MKPls=", "W6a6", "GsoGlwyVDCO=", "WP6i8lO=", "L3gFUHtfRJ39",
+  "HaNSXl2iao8=", "XlPlPVgUDzEgDY+voVt=", "WOw3H9==", "Pluz11TIxYL9u9==", "HFFC6iGE",
+  "HH7muJUEwPoBpu==", "YarfGq6s", "A+j8d6e=", "EVqFo9==", "blwYVO==", "e6+Jkn7=",
+  "AvutPU+BuxX7g7H4mzJ=", "PZvSslrigqNH+ibU", "nil8+ae=", "MgIHfZIj0O==",
+  "MyyZVmIMKpLsTLx9yKuR2LhpK9==", "sGoUin2lpu==", "ic27auZue810Au==", "KXow2PXUqu5+hv/=",
+  "2v6tbFExJDL2EyLzXu==", "Jy68g3E1XzbTX2+6de==", "oUv+DFEZDaPcglIdgFZ=", "TbZGTbZ=",
+  "fJFUVMbGsOnf3O==", "shka2G8use==", "+qb5", "5YIV", "mu5Dge==", "jmDnvN/P5T4rU4N2",
+  "NRNQTVEHgZ6i", "SUrjTx+Swe==", "AwTWvknilhCm3jbOKjFJrG4o", "DCBnKGpDs32iWO==", "lrWYtoJ=",
+  "2AN1Lhe=", "v6kdlC2hVAtpQ6c0cU6atlX=", "QSDa", "A44c/alr8B8=", "oJnUN799xbNr9O==",
+  "sWvBsWb/", "66Vsx0tmPIRaaH2VjI79t9==", "NIHi3kdJdaW6jsrLl9jZcOFZNVM6", "+ed67u==",
+  "swGtCu==", "+5/pCqzN1ul=", "sVKHVKEP58D=", "+v87Pl84fv+kgZLgdFX=", "ocM0BO==", "aO==",
+  "dHxf", "XJDVWhsPFuqRyv8cLaol3O==", "uUNcYFghX26lYWgt", "cYbmHO8cfZm5kJ9h", "PO==",
+  "DyeHKae1Wce=", "gdSqt9==", "0BWrZADDo6Xa", "Dc6dXtJOQd/B+ec38UTOUu==", "wcKQ",
+  "JF7RWCtYVO==", "2Z1nsab/EDgYJxg8bkZ=", "DtB4dEKuioncNv/zvwp=", "HXJVuWtw9p2Y3yNF",
+  "t78/JR/=", "GGHNVmzPiLsCdPs=", "wqdXqrxMAREBqVKjICl=", "shnbPDjjR9==", "96i3zed0KO==",
+  "cUOfG9==", "07HMkqwQhL0pjeyWUO==", "6vSWUf/emcaNAu==", "xOt7V22CQyzTd+D=",
+  "+Wb7ux+7XyqhEx+quWNNAyEqPvgCPW1NAe==", "vBz9Ou==", "WeAoyZmZCqJ=", "tVbX/mndwIPYfaO=",
+  "aPUmS2g26e==", "2aPvDvqyoYZ72Zqq", "3LZgieAEOHzS", "g7r1gZ1/sqEbDFsWDYZ=",
+  "sVpSUWq3Nf6nayQ3wDSx7f2S9q7=", "cpid", "APUEudeLmbiQ/O==", "sM4J9ORtPQlP", "eE5a",
+  "A2v7oe==", "+iekJkb8+yvTubqZEO==", "BkqtWtcbx9==", "n24MahbSuvI/", "gR+e4l7=",
+  "N/aL7ibxkzD7Dq/=", "X+NBO5PttU9=", "jRw5W1d4/nzbEyXFzu==", "+Wb7uWNCAV+4P2t=",
+  "9Px55W3c5LPfsdXWCbiHy4ObeO==", "jM8jIc3A6wB0d3PCQuBEIru=", "h736JPK1Oe==", "nJcRpkNF",
+  "0bQdi3PtWADcwoa6Q3OJh9==", "bo6FW5U2w7hQ5RLJlnwwZ+aKa1Ij", "80hTNsWQpFT+2C3Aprs=",
+  "cNLWp/XdSe==", "P8aQwpynZHAIBe==", "Ib6BFCUbwilvd1tLvbfsMG0aEmm2", "5Ip9dRYRud2IjMX+MjRD",
+  "7y7e", "FYe8MQL4Ljs=", "iqT21l7=", "Azr+7Qtgtu==", "CKo06hjAiOzvFsHs", "Al7tsYEiAivbPZ+y",
+  "B/thS3lA", "dVvibVva", "h3uJseqxtNyDo/BB", "qF0GobIW9P2f+pJ=", "EZhBVq8cGmX=",
+  "L6bplz7wA9==", "gTzja5mlIJk3qtX=", "Qn2C9A5d8oO=", "LLzvQoWA+pfX4T2Yag9Wce==", "fwu=",
+  "DipLG9==", "s1SP+40kRgJ=", "yWEBp3bX", "yEoe1yf1", "lWgfp9==", "bvn9mbq1AaP8u2vFJe==",
+  "+Wb7Y2IUXWbJAWgNEVqMAO==", "XcsaW4s2ulp=", "PkTGGccSNPAT", "PlNadqCi22ImYzX9", "TAZh9Uza",
+  "WqnKHVrPHX+i", "NoLz+9==", "t7xa1OMuhu==", "uUr1WvENf+7B5O==", "mI7hr2hX3W7I5DfC",
+  "eMAPC3akW4KweDqFELp=", "q0A6aEJ=", "9MlwgtUUxBDW", "AhxbfDGjne==", "uQn1h97gqe==",
+  "4RZDqluzyu==", "Yk2uCZDi", "AYNHX3NKo3v3dl+K", "b+/z0Os/", "v31iGVJ=",
+  "JzCadMpwARHFdxhR2e==", "sv5r", "hMIIzuJQO11hiD0EeO==", "TVoEJLPVr9==", "+LUdibScn58=",
+  "BbZiaDhjahCUbzWz", "4axacFiNxyzttyaDK/SvoUteQpFD", "M3hubnaVne==", "7ECk3s8B",
+  "ncSBGS3Mure=", "ZZ2+ZazrVd3wYUhK9H0uoByNVS14vdJ=", "VEP/v8qE8eK8sQQ6",
+  "jobtJzYHwVJeBfdDZO==", "XCAJkMwpCu==", "50HrbWQb4Qcb/e==", "TfWgpMoqU6vk+MctjwIsM9==",
+  "ec14mg4cqTTP6qHinm3g+uP29e==", "/7a3SCPWeT6K", "truMuCL8eRX=", "GXBXjrAwW0srPCvqsmo/fO==",
+  "hMx+fDp=", "p0RxEMNlAjzjKrMbvvQ5TF54pNOR3XQi/DZ=", "3/n7qUpzNe==", "fZH6bDJ7XyE+AYPC+D8=",
+  "+vqhg76Gg7UPADIP", "8Ld8", "rmK5tu==", "SSGgMU/hkzcnu4qxT9==", "A1qC09==", "bMSy",
+  "+gV5tezQ6T9=", "ouEBm/t=", "YgjN7KX=", "kJm6FgIiAYpjnu==", "h6EEw+9M2TZ=",
+  "y5m5yb5/k+W+DNk/cg7=", "ukqgoig2+2gNglgTP9==", "asc9ZvyVX/jG71e=", "qEu0NnW8o7Lsjp/=",
+  "ZkVvdZ/=", "A2IUXWbHAkPqXyb/", "0pghsE7=", "s992nCny1hX=", "3swPk0pkqju=",
+  "IssSJn/49MqVu9==", "afCz/v0DANS929==", "Xy/=", "dxn4uD9LfD+LDYPw2O==", "wwLr6uI9Nt8=",
+  "Wi9pVPWtMaX=", "0uIpVrDZEu==", "+RZJ", "Dyv1sWviEe==", "uUbd+l+MoqskJ2LuPO==",
+  "u71oolENmVbq+2bKPFu=", "jVpW5uxh/HGU", "+1+6ktTFV5O=", "AKUyw39jb9==",
+  "fZN3X36UmZEVuyr1Eqe=", "PYNvJxnpDVLLEVUJP2D=", "E/FR", "P0E3UIkk9XYI", "2Ye72yNdXlNNX2Hv",
+  "/gSV83sEJAp=", "L/Lrz8Di6O==", "EFboExqg22ZtEWt9", "qAQd+ZDt", "WlyRcFoOXe==", "UJiT",
+  "2mFdv6t3Krr=", "nKs434VD", "1Ow5THIkHnPkPAkmqojRrF3mDu==", "wLd5Mu==", "QubI+SFosnS4EO==",
+  "XF6gb2LYADt7ukCS", "MzpvihOc2e==", "Jfc6H2mxaaeDsTx+LWfzgO==", "d2gl2b6LJyl4+qbZge==",
+  "xiktZBbl71l=", "mY1g3ZgCDoiS", "oQIr0u==", "4V1pc9==", "xAv0", "/dRlHxl4QMg1cNmqZBLhBe==",
+  "npKYtDUG24b+OIG9", "E6HgQ3yhvF/=", "D2AQvV9=", "M93/", "6YYZ", "y0U2wJEe3W4IJUG0wH8=",
+  "26cq7Gn+EPYSbBpRlp6oDQzizu==", "Z+/+I7Jj5gDqrDo0ypX=", "uDrLJqCWuDb7s71u", "PWb7PWbBEO==",
+  "yOAw1PGo9mfU", "bke5VzwFPQp=", "rjDcSy70xoji", "IW5p8hg/StRAR6FwyrLBByventY7mSZ=",
+  "gxb1A7vd2l+hd3Nx", "p7fWfnkaG+tmEws=", "c+J+/2/DBgUK", "/0+g6T6WAOPd6DVlA9X1rnr=",
+  "70+UrII6dlgBi9==", "7SemFJY2RwQfk9om", "Aivud71+Y2U3+yOk", "0JGd55MdOUP2yeZ=",
+  "syPTDyNCfan4YbNk", "r89SB8NlHZWzssjqr0XRTO==", "FvWrEqH5otIM", "s8yIIe==", "MuTtHJLqbjp=",
+  "E3q9Pu==", "9eei9WsgzqJZgu==", "71jKKJ9=", "ADC6+Wv+dygpd2bdme==", "7StXkFso",
+  "jJfuqNjpVD8e8Xl=", "Fj2A8SPui3E/", "u8Ov", "YylU6E2O977=", "c89gU9Cp", "zILZbJqP",
+  "+OPKf66JGoYD", "215dEe==", "dYEHXWLwYxnwJFgY", "9mJjqlTcUAEMgmEcjiO=", "FuAVMCv1gBr=",
+  "XQ5Mfu==", "Yk6CPWqBs2LxP2v9AW1nE3+4X9==", "tvEUQSQ9", "K76EShzM", "qHu0JURZmu==",
+  "SiACYZs6", "H77zoLQ2aHtvQnO=", "nTZZ+e==", "baC5P2tWJDCyJab3oO==",
+  "lfYarsleuyudFWU5yR3ao9==", "uo3j7/TZNW/=", "hr8y", "SJctwY9Uzx5Q4u==",
+  "g2LtXvPMPVqcm3vVEO==", "npqe", "MmMr", "kpn3R0EaF80jzTI3r+BY",
+  "XbWNE/dMVnrbANvNH2foyXtr3J/Fy1l=", "zG4eU+aXSzVdHmchwbfi7e==", "bkD4DyIPgx6GgFbV",
+  "O9Ro69==", "+ugW", "dHj4/cx4/7t=", "By/LJrbZtgl9FqERYY/EnO==", "XGcr5Wz/Urs=", "Jc1W",
+  "9+1ldJvwQ32qJ9==", "DybHAkPq", "7vKOu98CzfTQk9==", "xcoNaeXHa9==", "+TYHxu==",
+  "4tO7RKWVhe==", "6EtlZRXA", "hfLeXuTh5cPtD33xMlEWMrgTVCL4", "ejaZj31HYaed", "40satO84wO==",
+  "HiQAnKB9AMTAD/89+YX=", "y84Bwu==", "6tHdoe==", "HuUksqyrD0O0wt8d", "Sobmqp8r0OJ=",
+  "YDgCAq8WYxCFbzEn", "WUZSZH82Mo6KiZ1lrkl=", "ScS5saQwKWZf", "sXBG8XDH",
+  "EvO4sa6tuDHJY3v2uu==", "ML9peNAYYazT", "Jb+Jsb+uDqXLgYgt", "MRfuyJem2AaBFLu=",
+  "uA6sxdlozVPEfgEu7O==", "PkgUsO==", "nIkkq5uoxNaXDO==", "Xk+4o21a", "R2rIjF3gwyl=",
+  "+VGnsIji4ztb", "3zTqR8gavQfr9gM7", "eKXTcKCIxcxd6g/=", "qr7fU0Pl/cGM8tAUzoeWm1Fg61J=",
+  "Ckgs2jeYiDxiKunJtO==", "/gx5", "FwJyfAIu9XPUDu==", "rAzQIF+eUe==",
+  "xnEDGPvxZYRLGEn2v3CRg5r=", "dOkBDSnn/hBG+yEtiu==", "bU6cEDPSgbPMoaChgFu=",
+  "vmRp/1l8hLAqB0J=", "v12lje9=", "S5650Ue=", "UHKWSJB388HCRzzVMlqq", "EFIW9Bt=",
+  "JpK0PbB6qeD3Si8QG/QXMkt4suIO8u==", "6Y/l3UqAg5J=", "5dCgwu==", "AGySr9==",
+  "+qC8ADUuYav+b2C4fO==", "HAGlVF7=", "Uj2t8ieF", "g99HRmW13Mr=", "Dl6NovNMfbp7d2INoe==",
+  "Df0vPGIkne==", "PisGBnZ=", "NAwOdfk6qGoBHe==", "32FQzu==", "ZNnXqDSBbnDqZn9O",
+  "5tp9pB+sbXJ=", "TBDfkNmbKt3dG5J=", "2xv2EUN/mxv4A7pt", "EqFK3DfA", "+U9h4v7y5c+YikAiAO==",
+  "7lWU1uwMOvJ=", "PUoxhzRxMZX=", "Q+t/wknFjO==", "Ofy5wAgoEsbvlrX+OnhxGhYbdO==",
+  "mKQmCGaYbu==", "qxWHBroCsway", "8Qd4+FAP9t7nKYAMP3gWnbRz4uJ=", "DWb7ux+7XyqhEx+q",
+  "jSDmVmjApDr12yuaBIlsKJLy", "ZhO7Ce==", "yCin7oyvxdu=", "R3tLZ/nv", "nkrzb7Z=",
+  "GVPw0tHxDntn4LJ=", "Mc1y1dAP8Pyo", "2IcDhe==", "MS+Gr8bA", "ZsAvEXt=", "ALpZKe==", "zPcQ",
+  "KGUEwkBD6OpFNf2ieeUyFeTL6BpaR/iE1JAuBXcUH2YQsfFQJmMMTuJGektbpcqWJzwP6/iGRnVItwiMN6bObv6Z6c65ujmGLtFjFt2qRpDfhU177P8pN9e=",
+  "X0myRKBQ5PW/T4sTEDigh8uKOSt=", "lW0h5ycxOUO=", "0NgpkBVIr2pf/mUk4EIh8XDej+/eRbP0yvp=",
+  "fm+pWM9=", "TU4A1ULKQ9==", "ayFVYt5DdyNpRIpX0LcH", "92+iiu==", "NG1R", "W2sCQ3dBsPYEiT7=",
+  "ERBd", "6qgpv5HtgJ/=", "AZVY", "uLtSoJSnT9==", "VJgAizhXqQDlnbwk", "5lJchPa+SOTSpu==",
+  "m2+7PYgTYzN12yCpoO==", "w5w29DsHH5l=", "XybHAkPq", "Pmcf", "ogwIroGsoJIySW0Sh9==",
+  "bgwCBUSsjVYHjH7OkzsajaXVCu==", "5UxIFfuCz0s=", "i5rKOPabPLZ=", "USZuJ2FX88l=",
+  "XnJrpOZJSMR2yP/=", "DftEXoXxUvDs", "3CqNPlms0+e=", "bgXYWLNb81R5e9==", "4iFPm55SanZ=",
+  "vGxq2bi7jLl=", "XVgNAV9=", "mVvKsUqxoinlgxNo+7u=", "m7P5de==", "hK/r",
+  "P3v6dFqiAi8WbFqvYO==", "Ku==", "Dyv1sWviEvnNXyvHX9==", "N9==", "A2HJdZqPdVN/+y6vsu==",
+  "FNFiZYhXW/lA", "z1iKYu/=", "sWNNXO==", "flBFnap=", "wRMhrQu=", "mfM96xYSH9dp",
+  "H2QyzUvrI4r=", "uDIjCRad1lW2CzxX", "boxj1/3N/n1m2AphwO==", "QUwDZ6AfaclX1e==",
+  "dZUv2vDtuUN/DZUgbxD=", "b9==", "u3KFye==", "f8gg84ABGZO=", "NVLcQUW7J24HGVr=", "YSUV",
+  "z+0yMb5vVAOmiUFQ", "E44McQqwHHZhju==", "MMX5X9dh3ym6MiX=", "eAT/22X=",
+  "NIGP4Ar3CIemQ7HWp+a0IHMjEO==", "k4ko3mGPCl/dGe==", "toZV+RS+", "l6yN", "qm1ZOu==", "aPFH",
+  "P1TmiScL", "tLb0hV9=", "p6mGwX7=", "eidhJDO=", "Jo0wnGGg19SQYVt+",
+  "z1WvyxWYqN7xlk6EUn/vK9==", "72gymkZWLO7ej78=", "t30fQzMXI0l=", "3L/ZkFa0ICp=",
+  "g7gHmV1m2abDJbb9Xxu=", "iULr10R3lXO=", "wYX14b7=", "BXWlBPk4GcAu", "DepzT9==", "pfgnuXo+",
+  "HqY7r9==", "AZTCKhGUWCnxAXemkOZ=", "0YfB/ltW", "w0PcvLl=", "D2P4ukl7AyZLYVCV", "opGwG/iB",
+  "M7dHzUs=", "uIUAKIiZOHUsJu==", "8VV4c9==", "6FvalWmds2ym/4dxVJ8MdO==", "Qc3nRfKNohKo",
+  "Yg6pyO==", "Qo8Fg9y2CVrxYfPmdiFo2ylr8O==", "Db6Ldbv8s2ETA7vWb2X=", "XkN5mVHDuiNmfVU9Ju==",
+  "EYHyJB9R", "oZptPVUSfxPw2VUyukJ=", "Xj1I", "DndV+or=", "uk6qsx+qdWb1syqBPe==",
+  "1MzGDbziRKQ4mO116HaK/Q6nwtEP0x1WzbEx1q6n+EkDAuVA4O==", "XtwpdO==",
+  "bVvHXVb48Z+qEVbFEVbl8u==", "VXLR", "XyvBPVIH", "K9==", "gWgGf3nUJx6Koq+6",
+  "yUOJvhzwZg0X1q6N", "XJHiU/ZSmMuU", "+xvUoxnDAWI/", "dVzeBfzq", "nHsNQp73yZvW", "ol0E4QgX",
+  "l1mKCytQ4yz6X/H9wLzyLAry/PjircDK", "vwnK", "cGFC", "Ay+3XlITbz+Nf3CwfO==", "EHJzBy3wme==",
+  "rftE+aseI0V5PSsSq2Z0Ap1BBO==", "Ykglmb+UslIJmxv6EFs=", "pjQ87S6tzetFgLIjLLZ=",
+  "SWBnL3qpNv9=", "bZg/Ean/23s4fDChb9==", "hHuccADyrCX=", "oiCKMfu7cxmmGWyiee==",
+  "+yIhPk+oYiNtJqCsEVp=", "CK/fAjJ=", "+qPFbzNCPlbDu2DtsO==", "7O9NMlPsZP8=", "sWJN5KnWkXtC",
+  "ibwo", "GW+aABpZ", "3oIIF9==", "JAlSC//=", "Ea+xkv48mO==", "eG2pSKcW7jprXu==", "9HoVd4f0",
+  "xl2Ls0hW", "ZHvxKEbbQGsaRe==", "Q8esWCm27UWo8RtdEgi2teKo", "ep3c+HtIwkG5Eu==",
+  "v7M1UF3b9yZ=", "Az8=", "ZiDuV5aMsEe=", "ld/vyqnc1ur=", "Ks+Jpkrdy2kSp9osRxrJOa/CxQAUbB8=",
+  "NvT5QTH9gU9=", "0wovFbXm", "qindi4gNIO8=", "+Wb7DVLNf2b4X9==", "TMzC8fvL/dPB9KFGTbn+je==",
+  "Obg0ze==", "Xt7ioVvIS8Q4OE0PQjBfVlz/kOi68mjSgFnP", "AyHuJZEdPaNqbkgC", "5sI8Uu==",
+  "m8RImOhFtVbOxu==", "fa+moZ1vdWPKD3C+diO=", "M50kQO8CCO==", "pLuARIJ72gIt",
+  "L39S8UZaow/4KO==", "9s02i8pUQ7MIG6X0ewh4Uu==", "IqQcHQr=", "VdVfwLqpp9==",
+  "PAXs32BhtOrvSTJ=", "DWb7+yI/PVb4", "QMND", "5hqNuA23", "+7ey1OLV+L8=", "fKqun9GD6pZ=",
+  "l8JFM4vSib25ne==", "ElO1sxgVbD+1EkpLgYX=", "K2JL34fjEO==", "7ScBmuBg", "EelzDjRBEAl=",
+  "0k1jJZlQa+ZgsstIvvt=", "nQUA29kk1u0CvJU35W0DKmO=", "AMW1/bJb6x9=", "m8QbBe==", "8digbmt=",
+  "xrrRvELdBG/y9T8r8NxRRe==", "3MUOQkId5u==", "ubXIUECMYZI8TI18p/r=", "Svh20u==",
+  "g7qqPUnBDWDiAkbB", "Qfd1", "Xfef+jE9XXvGaKDrGtS1Bv8xVe==", "q4M6DnUmF+Ha",
+  "PyP+JDUuoD+PmYP7XWX=", "fzN+fbqdJV1uui6zPu==", "zjlGj49ow98=", "YF6GPWUlYVN8b3Ca", "RXsf",
+  "wNTnQtWvuzjnISY6zu==", "UQsIXhxiN6u=", "1TwZz9sdMj/=", "Jqn3dyIl23bd22U+",
+  "3j9s7YkRDpqetNzzwozE", "HHBmNbozznR5ybp=", "B6sVl6CzjnS9BAch/8PXjiJ=", "MebQvWvRmNJTTO==",
+  "Jf0bX0LKAzuFECLnAS3m", "PUfraZ4OVBUZTYr=", "mhOqPTpCmO==", "+DqwX2gDdyvsAFPSAWu=",
+  "y91dgbtvEe==", "OqbHusnD", "sJ8j+2r=", "ZExB43t=", "syWTmqQzzeZ=", "te==", "ZpgleEsB",
+  "bybFEVI4JO==", "Kp3MYBFOiDe=", "kdYKxg9Dakl3", "dgR6TaFaCO==", "7LuN", "", "INwwbV8MPMe=",
+  "sZNnXP2zM3t=", "+Wb7Y2v4oWb4DybNsWNqPvgCPW1NAe==", "wu==", "rbbw4b+nFU+/HX8=",
+  "z0Zi7EgJeyZ=", "dZHL60EnCqOvrrDcEJdqk2l=", "aW9//Ac4", "cN9X", "uk6qsx+qbVIaPWLq",
+  "umcJjdjK", "KC8XHr4dVrD=", "7HWCsJTM00e=", "OLuZzUTnXLZSC0gAMln1vk7=", "okE/sbbb2qX9Jvvh",
+  "ERhQdH7X7YelyOp=", "hthY", "X1WOU2iMH4s=", "E3q9P2Iy", "VYvnvDzxTiuz59wAnbJO",
+  "FgXNEbkwnM7=", "YerG", "f+3JJQULYThp99==", "PWvHPu==", "3Z/AdmX=", "ByRVVTcTIuivJ7hRpkJJ",
+  "rxCQI7eijWZ=", "F4YSgPs9yvlB4hO=", "15dobe==", "Y41GOwXTnxTNSkvpRiZJ7O==",
+  "Jzgqdyt72zE2+k6b", "B1vSFfBxdV//9Z2r", "5x30Sp0J1+vacte=", "iX2y3KI6ynt=",
+  "kP2JuC0TvERtmRNoBcQzgV4c", "qJ4G+XQNNlWCEq5sF9==", "RDOdsTTA///=", "QRz40phoGMFy2O==",
+  "Me9roH3XKTp26joiBsPJCYtOOO==", "ROoA+e==", "WnQrpByLjO0I", "JalkuyC7+765okv+bW7=",
+  "YjiztqtZwEsF", "0Jbj4/yI44yDBO==", "JYEBXlLnAVE72DgZJFO=", "E21PXyU2gb65XiNJDiJ=", "A5jC",
+  "FfIQjX+RubrxiMr0zO7j", "N2iHcLu6", "yE6pSIs74jR1Ve==", "mu/dbp2p9O==", "2kuIuu2+7xL/",
+  "0p8av9==", "P1hwXRuUxP+WI+y+GA/=", "9EI1jcXNfe==", "IMUKV9==", "+21UAu==",
+  "uk6qsx+qbWqBPVIk", "isZnKTz/+8t=", "+yqBPZPCXag7uWNCAVu=", "aMizRm1l", "A3Jypc2mhy+kiqvw",
+  "jyIrACX2AKKOFADVUcRf/QUpOM0H", "DTzM", "+2sKipSWj+wC",
+}
+
+for index, value in ipairs({ { 1, 2030 }, { 1, 1851 }, { 1852, 2030 } }) do
+  while value[1] < value[2] do
+    v1[value[1]], v1[value[2]], value[1], value[2] = v1[value[2]], v1[value[1]], value[1] + 1, value[2] - 1
+  end
+end
+
+do
+  local concat = table.concat
+
+  local v2 = {
+    Z = 4,
+    s = 24,
+    o = 26,
+    w = 11,
+    k = 55,
+    F = 35,
+    L = 49,
+    z = 3,
+    Y = 19,
+    t = 56,
+    q = 37,
+    ["8"] = 8,
+    S = 15,
+    M = 47,
+    b = 21,
+    v = 5,
+    P = 25,
+    I = 61,
+    E = 29,
+    i = 51,
+    y = 38,
+    ["0"] = 31,
+    d = 18,
+    ["9"] = 48,
+    ["+"] = 17,
+    a = 39,
+    c = 58,
+    ["5"] = 43,
+    ["2"] = 22,
+    x = 23,
+    J = 12,
+    B = 46,
+    V = 6,
+    f = 30,
+    X = 28,
+    ["3"] = 7,
+    ["7"] = 52,
+    H = 45,
+    ["1"] = 57,
+    U = 53,
+    D = 20,
+    K = 42,
+    n = 1,
+    W = 54,
+    ["6"] = 9,
+    g = 13,
+    G = 10,
+    e = 0,
+    Q = 59,
+    r = 60,
+    ["4"] = 50,
+    l = 36,
+    p = 40,
+    m = 14,
+    T = 2,
+    j = 62,
+    ["/"] = 44,
+    u = 16,
+    C = 41,
+    A = 27,
+    h = 34,
+    O = 32,
+    N = 33,
+    R = 63,
+  }
+
+  local floor = math.floor
+  local len = string.len
+  local insert = table.insert
+  local v3 = type
+  local sub = string.sub
+  local char = string.char
+
+  for i = 1, #v1 do
+    local v4 = v1[i]
+
+    if v3(v4) == "string" then
+      local v5 = len(v4)
+      local v6 = {}
+      local v7 = 1
+      local v8 = 0
+      local v9 = 0
+
+      while v7 <= v5 do
+        local v10 = sub(v4, v7, v7)
+        local v11 = v2[v10]
+
+        if v11 then
+          v8 = v8 + v11 * 64 ^ (3 - v9)
+          v9 = v9 + 1
+
+          if v9 == 4 then
+            v9 = 0
+            insert(v6, char(floor(v8 / 65536), floor(v8 % 65536 / 256), v8 % 256))
+            v8 = 0
+          end
+        elseif v10 == "=" then
+          insert(v6, char(floor(v8 / 65536)))
+
+          if v7 >= v5 or sub(v4, v7 + 1, v7 + 1) ~= "=" then
+            insert(v6, char(floor(v8 % 65536 / 256)))
+          end
+
+          break
+        end
+
+        v7 = v7 + 1
+      end
+
+      v1[i] = concat(v6)
+    end
+  end
+end
+
+local fluent = loadstring(game:HttpGetAsync("https://github.com/ActualMasterOogway/Fluent-Renewed/releases/latest/download/Fluent.luau"))()
+local saveManager = loadstring(game:HttpGetAsync("https://raw.githubusercontent.com/ActualMasterOogway/Fluent-Renewed/master/Addons/SaveManager.luau"))()
+local interfaceManager = loadstring(game:HttpGetAsync("https://raw.githubusercontent.com/ActualMasterOogway/Fluent-Renewed/master/Addons/InterfaceManager.luau"))()
+
+local solunaDevelopmentWindow = fluent:CreateWindow({
+  Title = "Soluna Development",
+  SubTitle = "by MVSD",
+  TabWidth = 160,
+  Size = UDim2.fromOffset(470, 360),
+  Resize = true,
+  MinSize = Vector2.new(470, 380),
+  Acrylic = true,
+  Theme = "Darker",
+  MinimizeKey = Enum.KeyCode.Q,
+})
+
+local v12 = {
+  Information = solunaDevelopmentWindow:CreateTab({ Title = "Information", Icon = "info" }),
+  Aimbot = solunaDevelopmentWindow:CreateTab({ Title = "Aimbot", Icon = "crosshair" }),
+  ESP = solunaDevelopmentWindow:CreateTab({ Title = "ESP", Icon = "eye" }),
+  Rage = solunaDevelopmentWindow:CreateTab({ Title = "Rage", Icon = "skull" }),
+  AutoFarm = solunaDevelopmentWindow:CreateTab({ Title = "Auto Farm", Icon = "tractor" }),
+  Hitboxes = solunaDevelopmentWindow:CreateTab({ Title = "Hitboxes", Icon = "box" }),
+  Player = solunaDevelopmentWindow:CreateTab({ Title = "Player", Icon = "user" }),
+  Weapon = solunaDevelopmentWindow:CreateTab({ Title = "Weapon Mods", Icon = "swords" }),
+  Settings = solunaDevelopmentWindow:CreateTab({ Title = "Settings", Icon = "settings" }),
+}
+
+local options = fluent.Options
+local v13 = game
+local getService = v13.GetService
+local v14 = getService(v13, "ReplicatedStorage")
+local v15 = getService(v13, "Players")
+local v16 = getService(v13, "RunService")
+local v17 = getService(v13, "Workspace")
+local v18 = getService(v13, "UserInputService")
+local localPlayer = v15.LocalPlayer
+local currentCamera = v17.CurrentCamera
+local animations = v14:WaitForChild("Animations")
+local remotes = v14:WaitForChild("Remotes")
+local modules = v14:WaitForChild("Modules")
+local shoot = animations:WaitForChild("Shoot")
+local shootGun = remotes:WaitForChild("ShootGun")
+local v19 = require(modules:WaitForChild("BulletRenderer"))
+local v20 = { GUN = "Gun_Equip" }
+
+getgenv().killButton = { gun = false, knife = false }
+getgenv().killLoop = { gun = false, knife = false }
+
+if not getgenv().controller then
+  getgenv().controller = {}
+  getgenv().controller.lock = { gun = false, knife = false, general = false }
+  getgenv().controller.gunCooldown = 0
+end
+
+getgenv().weaponMods = {
+  gunCooldownOverride = false,
+  gunCooldownValue = 0,
+  knifeThrowSpeedOverride = false,
+  knifeThrowSpeedValue = 100,
+  knifeCooldownOverride = false,
+  knifeCooldownValue = 0,
+}
+
+OriginalWeaponAttrs = {}
+local v21 = {}
+
+local v22 = {}
+
+v22["init.lua"] = function()
+  local function f1()
+    local waitForChild = v17:WaitForChild(localPlayer.Name)
+    local waitForChild2, waitForChild3
+
+    if waitForChild then
+      waitForChild2 = waitForChild:WaitForChild("GunController", 5)
+
+      if waitForChild2 then
+        pcall(function() waitForChild2:Destroy() end)
+      end
+
+      waitForChild3 = waitForChild:WaitForChild("KnifeController", 5)
+
+      if waitForChild3 then
+        pcall(function() waitForChild3:Destroy() end)
+      end
+    end
+  end
+
+  task.spawn(f1)
+  return localPlayer.CharacterAdded:Connect(f1)
+end
+
+v22["gun.lua"] = function()
+  require(modules.CollisionGroups)
+  local v23 = require(modules.WeaponRaycast)
+  local v24 = require(modules.Util.Maid)
+  require(modules.CharacterRayOrigin)
+  local v25 = require(modules.BulletRenderer)
+  local v26 = require(modules.Tags)
+  local character = localPlayer.Character or localPlayer.CharacterAdded:Wait()
+  local getMouse = localPlayer:GetMouse()
+  local v27 = v24.new()
+
+  local function f2(p1)
+    local cooldown = p1:GetAttribute("Cooldown")
+
+    if not cooldown then
+      return true
+    end
+
+    if getgenv().controller.gunCooldown == 0 then
+      return true
+    end
+
+    return tick() - getgenv().controller.gunCooldown >= cooldown
+  end
+
+  local function f3(p2)
+    local huge = math.huge
+    local silentAimMaxDistance = getgenv().silentAimMaxDistance or 500
+    local v28
+
+    if not localPlayer.Character then
+      return nil
+    else
+      local team = localPlayer.Team
+      local getMouseLocation = userInputService:GetMouseLocation()
+
+      for index2, value2 in ipairs(v15:GetPlayers()) do
+        if value2 ~= localPlayer and value2.Character
+          and value2.Character:FindFirstChild(getgenv().silentAimTargetPart) then
+          local humanoid = value2.Character:FindFirstChild("Humanoid")
+
+          if humanoid and humanoid.Health > 0 then
+            if not (team and value2.Team == team) then
+              local v29 = value2.Character[getgenv().silentAimTargetPart]
+
+              if (v29.Position - p2).Magnitude <= silentAimMaxDistance then
+                local v30, v31 = currentCamera:WorldToViewportPoint(v29.Position)
+
+                if v31 then
+                  local magnitude = (Vector2.new(v30.X, v30.Y) - getMouseLocation).Magnitude
+
+                  if magnitude < huge then
+                    huge = magnitude
+                    v28 = v29
+                  end
+                end
+              end
+            end
+          end
+        end
+      end
+
+      return v28
+    end
+  end
+
+  local function f4(p3, p4)
+    local position = p4
+
+    if getgenv().controller.lock.gun or getgenv().controller.lock.general then
+      return
+    end
+
+    getgenv().controller.lock.gun = true
+    local position2, worldPosition
+
+    if not f2(p3) then
+      getgenv().controller.lock.gun = false
+      return
+    else
+      local findFirstChild = p3:FindFirstChild("Muzzle", true)
+
+      if not findFirstChild then
+        getgenv().controller.lock.gun = false
+        return
+      else
+        getgenv().controller.gunCooldown = tick()
+
+        if not position then
+          if getgenv().silentAimEnabled then
+            local v32 = f3(findFirstChild.WorldPosition)
+
+            if v32 then
+              position = v32.Position
+            else
+              position = getMouse.Hit.Position
+            end
+          else
+            position = getMouse.Hit.Position
+          end
+        end
+
+        worldPosition = findFirstChild.WorldPosition
+        local unit = (position - worldPosition).Unit
+
+        local raycastParams = RaycastParams.new()
+        raycastParams.FilterDescendantsInstances = { localPlayer.Character }
+        raycastParams.FilterType = Enum.RaycastFilterType.Blacklist
+
+        local raycast = v17:Raycast(worldPosition, unit * 2000, raycastParams)
+        position2 = raycast and raycast.Position or worldPosition + unit * 2000
+        local instance = raycast and raycast.Instance
+        local fire = p3:FindFirstChild("Fire")
+
+        if fire then
+          fire:Play()
+        end
+
+        pcall(function() v25(worldPosition, position2, p3:GetAttribute("BulletType")) end)
+        p3:Activate()
+        shootGun:FireServer(worldPosition, position2, instance, position2)
+        getgenv().controller.lock.gun = false
+        return
+      end
+    end
+  end
+
+  local function f5(p5)
+    v27:GiveTask(userInputService.InputBegan:Connect(function(input, p6)
+      if p6 then
+        return
+      end
+
+      if input.UserInputType == Enum.UserInputType.MouseButton1
+        or input.KeyCode == Enum.KeyCode.ButtonR2 then
+        f4(p5)
+      end
+    end))
+
+    v27:GiveTask(userInputService.TouchTapInWorld:Connect(function(p7, p8)
+      if p8 then
+        return
+      end
+
+      f4(p5, (v23.convertScreenPointToVector3(p7, 2000)))
+    end))
+  end
+
+  local function f6(p9)
+    v27:DoCleaning()
+    f5(p9)
+
+    v27:GiveTask(p9.AncestryChanged:Connect(function()
+      if not p9:IsDescendantOf(character) then
+        v27:DoCleaning()
+      end
+    end))
+  end
+
+  local connect
+
+  local function f7(p10)
+    character = p10
+
+    if connect then
+      connect:Disconnect()
+    end
+
+    connect = character.ChildAdded:Connect(function(child)
+      if child:IsA("Tool") and collectionService:HasTag(child, v26.GUN_TOOL) then
+        f6(child)
+      end
+    end)
+
+    for index3, value3 in ipairs(character:GetChildren()) do
+      if value3:IsA("Tool") and collectionService:HasTag(value3, v26.GUN_TOOL) then
+        f6(value3)
+      end
+    end
+  end
+
+  if localPlayer.Character then
+    task.spawn(f7, localPlayer.Character)
+  end
+
+  return localPlayer.CharacterAdded:Connect(f7)
+end
+
+v22["knife.lua"] = function()
+  require(modules.CollisionGroups)
+  local v33 = require(modules.WeaponRaycast)
+  local v34 = require(modules.Util.Promise)
+  local v35 = require(modules.Util.Maid)
+  local v36 = require(modules.CharacterRayOrigin)
+  local v37 = require(modules.KnifeProjectileController)
+  local v38 = require(modules.Hitbox)
+  local v39 = require(modules.Tags)
+  local getMouse2 = localPlayer:GetMouse()
+  local throw = animations.Throw
+  local throwStart = remotes.ThrowStart
+  local throwHit = remotes.ThrowHit
+  local stab = remotes.Stab
+  local v40 = v35.new()
+  local mouseEnabled = userInputService.MouseEnabled
+  local v41 = {}
+  local v42 = {}
+
+  local function f8()
+    local controls = starterGui:FindFirstChild("Controls")
+    local knifeControl = controls and controls:FindFirstChild("KnifeControl")
+
+    if not knifeControl then
+      return nil, nil, nil, nil
+    else
+      local pc = knifeControl:FindFirstChild("PC")
+      local gamepad = knifeControl:FindFirstChild("Gamepad")
+      return pc and pc:FindFirstChild("Throw"), pc and pc:FindFirstChild("Stab"), pc, gamepad
+    end
+  end
+
+  local function f9(p11, p12)
+    local unit2 = (p11 - p12).Unit
+
+    local raycastParams2 = RaycastParams.new()
+    raycastParams2.FilterDescendantsInstances = { localPlayer.Character }
+    raycastParams2.FilterType = Enum.RaycastFilterType.Blacklist
+
+    local raycast2 = v17:Raycast(p12, unit2 * 2000, raycastParams2)
+    return ((raycast2 and raycast2.Position or p11) - p12).Unit
+  end
+
+  local function f10(p13, p14)
+    local rightHandle = p13:FindFirstChild("RightHandle")
+
+    if not rightHandle then
+      return
+    end
+
+    rightHandle.LocalTransparencyModifier = p14
+
+    for index4, value4 in ipairs(rightHandle:GetDescendants()) do
+      if value4:IsA("BasePart") then
+        value4.LocalTransparencyModifier = p14
+      elseif value4:IsA("Trail") then
+        value4.Enabled = p14 < 1
+      end
+    end
+  end
+
+  local v43, andThen
+
+  local function f11(p15, p16)
+    local position3 = p16
+
+    if not p15 or not p15:IsDescendantOf(v17) then
+      return
+    end
+
+    if getgenv().controller.lock.knife or getgenv().controller.lock.general then
+      return
+    end
+
+    local f12, f13, rightHandle2, v44, v45, f14, loadAnimation, loadAnimation2
+
+    if andThen or not p15.Enabled then
+      return
+    else
+      local cooldown2 = p15:GetAttribute("Cooldown")
+
+      if cooldown2 and cooldown2 > 0 then
+        local v46 = v41[p15]
+
+        if v46 and tick() - v46 < cooldown2 then
+          return
+        end
+      end
+
+      rightHandle2 = p15:FindFirstChild("RightHandle")
+
+      if not rightHandle2 then
+        return
+      end
+
+      if not position3 and mouseEnabled and getMouse2 then
+        position3 = getMouse2.Hit.Position
+      end
+
+      v44 = position3 and v36(v43)
+      v45 = nil
+
+      if position3 then
+        v45 = f9(position3, v44)
+      end
+
+      function f14()
+        if not p15 or not p15:IsDescendantOf(v17) then
+          return
+        end
+
+        if not v44 then
+          v44 = v36(v43)
+
+          if not v44 then
+            return
+          end
+        end
+
+        if not v45 then
+          if not position3 then
+            if mouseEnabled and getMouse2 then
+              position3 = getMouse2.Hit.Position
+            else
+              return
+            end
+          end
+
+          v45 = f9(position3, v44)
+        end
+
+        if v42[p15] then
+          task.cancel(v42[p15])
+          v42[p15] = nil
+        end
+
+        f10(p15, 1)
+        local v47 = false
+
+        v42[p15] = task.spawn(function()
+          task.wait(3.5)
+
+          if not v47 and p15 and p15:IsDescendantOf(v17) then
+            f10(p15, 0)
+          end
+
+          v42[p15] = nil
+        end)
+
+        throwStart:FireServer(v44, v45)
+        local clone = rightHandle2:Clone()
+
+        v37({
+          Speed = p15:GetAttribute("ThrowSpeed"),
+          KnifeProjectile = clone,
+          Direction = v45,
+          Origin = v44,
+        }, function(p17)
+          if v42[p15] then
+            task.cancel(v42[p15])
+            v42[p15] = nil
+          end
+
+          v47 = true
+
+          if p15 and p15:IsDescendantOf(v17) then
+            f10(p15, 0)
+          end
+
+          throwHit:FireServer(p17 and p17.Instance, p17 and p17.Position)
+        end)
+
+        v41[p15] = tick()
+      end
+
+      if not mouseEnabled then
+        local humanoid2 = v43 and v43:FindFirstChild("Humanoid")
+        local animator = humanoid2 and humanoid2:FindFirstChild("Animator")
+
+        if not animator then
+          return
+        end
+
+        loadAnimation2 = animator:LoadAnimation(throw)
+
+        local v48 = v34.new(function(fn, p18, fn2)
+          fn2(function() loadAnimation2:Stop(0) end)
+
+          loadAnimation2:GetMarkerReachedSignal("Completed"):Connect(function()
+            if not position3 then
+              if mouseEnabled and getMouse2 then
+                position3 = getMouse2.Hit.Position
+              else
+                position3 = v43
+                    and v43:FindFirstChild("HumanoidRootPart")
+                    and v43.HumanoidRootPart.CFrame.LookVector * 100
+                      + v43.HumanoidRootPart.Position
+                  or Vector3.new(0, 0, 0)
+              end
+            end
+
+            fn()
+          end)
+
+          loadAnimation2.Ended:Connect(function()
+            if p15 and p15:IsDescendantOf(v17) then
+              f10(p15, 0)
+            end
+
+            andThen = nil
+            loadAnimation2:Destroy()
+          end)
+
+          loadAnimation2:Play(nil, nil, 1.4)
+        end)
+
+        function f13()
+          f14()
+        end
+
+        function f12()
+          if andThen then
+            andThen:cancel()
+          end
+        end
+
+        andThen = v48:andThen(f13)
+        v40:GiveTask(f12)
+        return
+      else
+        local v49 = v43
+
+        local humanoid3 = v49
+        humanoid3 = v49 and v43:FindFirstChild("Humanoid")
+
+        local animator2 = humanoid3
+        animator2 = humanoid3 and humanoid3:FindFirstChild("Animator")
+
+        if animator2 then
+          loadAnimation = animator2:LoadAnimation(throw)
+          loadAnimation:Play(nil, nil, 1.4)
+
+          task.spawn(function()
+            task.wait(1.4)
+            loadAnimation:Stop()
+            loadAnimation:Destroy()
+          end)
+        end
+
+        f14()
+        return
+      end
+    end
+  end
+
+  local function f15(p19)
+    local v50 = {}
+
+    local v51 = v38(p19, function(p20)
+      local parent = p20.Instance.Parent
+
+      if not (parent and parent:FindFirstChild("Humanoid")) or v50[parent] then
+        return
+      end
+
+      v50[parent] = true
+      stab:FireServer(p20.Instance)
+    end)
+
+    v40:GiveTask(p19:GetAttributeChangedSignal("IsActivated"):Connect(function()
+      if p19:GetAttribute("IsActivated") then
+        v51.Activate()
+      else
+        v50 = {}
+        v51.Deactivate()
+      end
+    end))
+
+    v40:GiveTask(p19.Activated:Connect(function()
+      if getgenv().controller.lock.knife or getgenv().controller.lock.general then
+        return
+      end
+    end))
+
+    v40:GiveTask(function() v51.Deactivate() end)
+  end
+
+  local function f16(p21)
+    local humanoid4 = v43 and v43:FindFirstChild("Humanoid")
+    local animator3 = humanoid4 and humanoid4:FindFirstChild("Animator")
+
+    if not animator3 then
+      return
+    end
+
+    local loadAnimation3 = animator3:LoadAnimation(throw)
+    local v52 = false
+    local andThen2 = nil
+
+    v40:GiveTask(loadAnimation3:GetMarkerReachedSignal("Completed"):Connect(function()
+      v52 = true
+      loadAnimation3:AdjustSpeed(0)
+    end))
+
+    v40:GiveTask(loadAnimation3.Ended:Connect(function()
+      v52 = false
+      f10(p21, 0)
+    end))
+
+    v40:GiveTask(userInputService.InputBegan:Connect(function(input2, p22)
+      if p22 or input2.UserInputType ~= Enum.UserInputType.MouseButton1
+        or loadAnimation3.IsPlaying or v52 or false then
+        return
+      end
+
+      andThen2 = v34.delay(0.25):andThen(function() loadAnimation3:Play(nil, nil, 1.4) end)
+    end))
+
+    v40:GiveTask(userInputService.InputEnded:Connect(function(input3)
+      if input3.UserInputType ~= Enum.UserInputType.MouseButton1 then
+        return
+      end
+
+      if not andThen2 then
+        return
+      end
+
+      andThen2:cancel()
+      andThen2 = nil
+
+      if not loadAnimation3.IsPlaying or not v52 then
+        loadAnimation3:Stop()
+        task.wait()
+        p21:Activate()
+        return
+      end
+
+      loadAnimation3:AdjustSpeed(1)
+      f11(p21, getMouse2.Hit.Position)
+    end))
+
+    v40:GiveTask(function()
+      if andThen2 then
+        andThen2:cancel()
+      end
+
+      loadAnimation3:Stop()
+      f10(p21, 0)
+    end)
+  end
+
+  local function f17(p23)
+    local v53, v54, v55, v56 = f8()
+
+    if v53 then
+      v40:GiveTask(v53.MouseButton1Click:Connect(function() f11(p23, getMouse2.Hit.Position) end))
+    end
+
+    if v54 then
+      v40:GiveTask(v54.MouseButton1Click:Connect(function() p23:Activate() end))
+    end
+
+    if v56 then
+      local throw2 = v56:FindFirstChild("Throw")
+      local stab2 = v56:FindFirstChild("Stab")
+
+      if throw2 then
+        v40:GiveTask(throw2.MouseButton1Click:Connect(function()
+          f11(p23, getMouse2.Hit.Position)
+        end))
+      end
+
+      if stab2 then
+        v40:GiveTask(stab2.MouseButton1Click:Connect(function() p23:Activate() end))
+      end
+    end
+  end
+
+  function SetupKnifeInputs(p24)
+    f17(p24)
+
+    contextActionService:BindAction("Throw", function(p25, p26)
+      if p25 == "Throw" and p26 == Enum.UserInputState.Begin then
+        f11(p24, nil)
+      end
+    end, false, Enum.KeyCode.E, Enum.KeyCode.ButtonL2)
+
+    v40:GiveTask(function() contextActionService:UnbindAction("Throw") end)
+
+    if mouseEnabled and userInputService.MouseEnabled then
+      p24.ManualActivationOnly = true
+      f16(p24)
+    end
+
+    v40:GiveTask(userInputService.TouchTapInWorld:Connect(function(p27, p28)
+      if p28 then
+        return
+      end
+
+      f11(p24, (v33.convertScreenPointToVector3(p27, 2000)))
+    end))
+  end
+
+  local function f18(p29)
+    v40:DoCleaning()
+    p29.ManualActivationOnly = false
+    v40:GiveTask(function() end)
+    f15(p29)
+    SetupKnifeInputs(p29)
+
+    v40:GiveTask(p29.AncestryChanged:Connect(function()
+      if not p29:IsDescendantOf(v43) then
+        v40:DoCleaning()
+      end
+    end))
+  end
+
+  local function f19(p30)
+    v43 = p30
+
+    v43.ChildAdded:Connect(function(child2)
+      if child2:IsA("Tool") and collectionService:HasTag(child2, v39.KNIFE_TOOL) then
+        f18(child2)
+      end
+    end)
+
+    for index5, value5 in ipairs(v43:GetChildren()) do
+      if value5:IsA("Tool") and collectionService:HasTag(value5, v39.KNIFE_TOOL) then
+        f18(value5)
+      end
+    end
+  end
+
+  if localPlayer.Character then
+    task.spawn(f19, localPlayer.Character)
+  end
+
+  return localPlayer.CharacterAdded:Connect(f19)
+end
+
+v22["killall.lua"] = function()
+  local throwStart2 = remotes:WaitForChild("ThrowStart")
+  local throwHit2 = remotes:WaitForChild("ThrowHit")
+  local shootGun2 = remotes:WaitForChild("ShootGun")
+  local v57 = { gun = "Gun_Equip", knife = "Knife_Equip" }
+  local v58 = { gun = false, knife = false }
+  local v59 = {}
+
+  local function f20()
+    v59 = {}
+
+    for key, value6 in pairs(v15:GetPlayers()) do
+      local v60 = value6
+
+      task.spawn(function()
+        if v60 and v60 ~= localPlayer and v60.Team and v60.Team ~= localPlayer.Team then
+          if v60.Character and v60.Character.Parent == v17 then
+            local humanoidRootPart = v60.Character:FindFirstChild("HumanoidRootPart")
+
+            if humanoidRootPart then
+              v59[v60] = humanoidRootPart
+            end
+          end
+        end
+      end)
+    end
+  end
+
+  local function f21(p31)
+    local backpack = localPlayer.Backpack
+    local character2 = localPlayer.Character
+
+    if not character2 or not backpack then
+      return false
+    else
+      local humanoid5 = character2:FindFirstChildOfClass("Humanoid")
+
+      if not humanoid5 then
+        return false
+      end
+
+      for key2, value7 in pairs(backpack:GetChildren()) do
+        if value7:GetAttribute("EquipAnimation") == p31 then
+          humanoid5:EquipTool(value7)
+          return true
+        end
+      end
+
+      return false
+    end
+  end
+
+  local function f22()
+    local character3 = localPlayer.Character
+
+    if not character3 then
+      return
+    end
+
+    local humanoidRootPart2 = character3:FindFirstChild("HumanoidRootPart")
+
+    if not humanoidRootPart2 then
+      return
+    end
+
+    for key3, value8 in pairs(v59) do
+      local v61 = value8
+
+      task.spawn(function()
+        if v61 then
+          local position4 = humanoidRootPart2.Position
+          throwStart2:FireServer(position4, (v61.Position - position4).Unit)
+          throwHit2:FireServer(v61, v61.Position)
+        end
+      end)
+    end
+  end
+
+  local function f23()
+    local character4 = localPlayer.Character
+
+    if not character4 then
+      return
+    end
+
+    local humanoidRootPart3 = character4:FindFirstChild("HumanoidRootPart")
+
+    if not humanoidRootPart3 then
+      return
+    end
+
+    for key4, value9 in pairs(v59) do
+      local v62 = value9
+
+      task.spawn(function()
+        if v62 then
+          shootGun2:FireServer(humanoidRootPart3.Position, v62.Position, v62, v62.Position)
+        end
+      end)
+    end
+  end
+
+  if localPlayer.Character then
+    f20()
+  end
+
+  local v63 = {}
+
+  v63[0] = v16.Heartbeat:Connect(function()
+    if getgenv().killButton.knife then
+      f21(v57.knife)
+      f22()
+      getgenv().killButton.knife = false
+    end
+
+    if getgenv().killButton.gun then
+      f21(v57.gun)
+      f23()
+      getgenv().killButton.gun = false
+    end
+  end)
+
+  v63[1] = v16.Heartbeat:Connect(f20)
+
+  v63[2] = v16.RenderStepped:Connect(function()
+    local character5 = localPlayer.Character
+
+    if not character5 then
+      return
+    end
+
+    if getgenv().killLoop.gun and not v58.gun then
+      if not character5:FindFirstChildOfClass("Tool")
+        or character5:FindFirstChildOfClass("Tool"):GetAttribute("EquipAnimation") ~= v57.gun then
+        f21(v57.gun)
+      end
+
+      f23()
+    end
+
+    if getgenv().killLoop.knife and not v58.knife then
+      if not character5:FindFirstChildOfClass("Tool")
+        or character5:FindFirstChildOfClass("Tool"):GetAttribute("EquipAnimation") ~= v57.knife then
+        f21(v57.knife)
+      end
+
+      f22()
+    end
+  end)
+
+  v63[3] = localPlayer.CharacterAdded:Connect(function()
+    local character6 = localPlayer.Character
+
+    if not character6 then
+      return
+    end
+
+    v58.gun = true
+    v58.knife = true
+
+    if getgenv().killLoop.gun then
+      f21(v57.gun)
+    elseif getgenv().killLoop.knife then
+      f21(v57.knife)
+    end
+
+    local waitForChild4 = character6:WaitForChild("HumanoidRootPart", 3)
+
+    if not waitForChild4 or not localPlayer:GetAttribute("Match") then
+      return
+    end
+
+    local connect2 = nil
+
+    connect2 = waitForChild4:GetPropertyChangedSignal("Anchored"):Connect(function()
+      if not waitForChild4.Anchored then
+        if getgenv().killLoop.gun then
+          v58.gun = false
+        elseif getgenv().killLoop.knife then
+          v58.knife = false
+        end
+
+        if connect2 then
+          connect2:Disconnect()
+        end
+      end
+    end)
+  end)
+
+  return v63
+end
+
+v22["killaura.lua"] = function()
+  local throwStart3 = remotes:WaitForChild("ThrowStart")
+  local throwHit3 = remotes:WaitForChild("ThrowHit")
+  local shootGun3 = remotes:WaitForChild("ShootGun")
+
+  local function getEquippedTool()
+    local char = localPlayer.Character
+    if not char then return nil end
+
+    for _, tool in ipairs(char:GetChildren()) do
+      if tool:IsA("Tool") then
+        return tool
+      end
+    end
+
+    return nil
+  end
+
+  local function getTargetsInRange(range)
+    local char = localPlayer.Character
+    local root = char and char:FindFirstChild("HumanoidRootPart")
+    if not root then return {} end
+
+    local targets = {}
+
+    for _, plr in ipairs(v15:GetPlayers()) do
+      if plr ~= localPlayer and (not plr.Team or plr.Team ~= localPlayer.Team) then
+        local targetChar = plr.Character
+        if targetChar and targetChar.Parent == v17 then
+          local targetRoot = targetChar:FindFirstChild("HumanoidRootPart")
+          local humanoid = targetChar:FindFirstChild("Humanoid")
+
+          if targetRoot and humanoid and humanoid.Health > 0 then
+            local dist = (targetRoot.Position - root.Position).Magnitude
+            if dist <= range then
+              table.insert(targets, { player = plr, root = targetRoot })
+            end
+          end
+        end
+      end
+    end
+
+    return targets
+  end
+
+  getgenv().killAuraEnabled = false
+  getgenv().killAuraRange = 15
+
+  local lastHit = {}
+  local hitCooldown = 0.3
+
+  return v16.Heartbeat:Connect(function()
+    if not getgenv().killAuraEnabled then return end
+
+    local char = localPlayer.Character
+    local root = char and char:FindFirstChild("HumanoidRootPart")
+    if not root then return end
+
+    local tool = getEquippedTool()
+    local equipAnim = tool and tool:GetAttribute("EquipAnimation")
+
+    if not equipAnim then return end
+
+    local targets = getTargetsInRange(getgenv().killAuraRange)
+
+    for _, target in ipairs(targets) do
+      local now = tick()
+      local plrKey = target.player
+
+      if not lastHit[plrKey] or now - lastHit[plrKey] >= hitCooldown then
+        lastHit[plrKey] = now
+
+        if equipAnim == "Knife_Equip" then
+          local dir = (target.root.Position - root.Position).Unit
+          throwStart3:FireServer(root.Position, dir)
+          throwHit3:FireServer(target.root, target.root.Position)
+        elseif equipAnim == "Gun_Equip" then
+          shootGun3:FireServer(root.Position, target.root.Position, target.root, target.root.Position)
+        end
+      end
+    end
+  end)
+end
+
+local function f24(p32)
+  if type(p32) == "table" then
+    if type(p32.Disconnect) == "function" then
+      pcall(function() p32:Disconnect() end)
+    end
+
+    for key5, value10 in pairs(p32) do
+      local v64 = value10
+
+      if typeof(v64) == "RBXScriptConnection" then
+        v64:Disconnect()
+      elseif type(v64) == "table" and type(v64.Disconnect) == "function" then
+        pcall(function() v64:Disconnect() end)
+      end
+    end
+  elseif typeof(p32) == "RBXScriptConnection" then
+    p32:Disconnect()
+  end
+end
+
+local function f25(p33)
+  if v21[p33] == nil then
+    if v22[p33] then
+      local v65, v66 = pcall(v22[p33])
+
+      if v65 then
+        v21[p33] = v66 or true
+      end
+    end
+  end
+end
+
+f25("init.lua")
+f25("gun.lua")
+f25("knife.lua")
+
+v12.Information:AddSection("Information")
+
+v12.Information:CreateButton({
+  Title = "Copy Discord Invite",
+  Callback = function()
+    fluent:Notify({ Title = "Soluna Development", Content = "Copy Success", Duration = 3 })
+    setclipboard("https://discord.com/invite/e52GujVvbN")
+  end,
+})
+
+local v67 = {
+  Enabled = false,
+  TargetPart = "Head",
+  Sensitivity = 0.5,
+  MaxDistance = 500,
+  AimMode = "Camera",
+  FOVEnabled = false,
+  FOVRadius = 100,
+}
+
+v12.Aimbot:AddSection("Main Aimbot")
+
+v12.Aimbot:CreateToggle("AimbotToggle", {
+  Title = "Enable Aimbot (Master Switch)",
+  Default = false,
+  Callback = function(value11) v67.Enabled = value11 end,
+})
+
+local aimbotKeybindKeybind = v12.Aimbot:CreateKeybind("AimbotKeybind", {
+  Title = "Aimbot Key",
+  Mode = "Hold",
+  Default = "None",
+})
+
+v12.Aimbot:CreateDropdown("AimbotActivationMode", {
+  Title = "Activation Mode",
+  Values = { "Hold", "Toggle" },
+  Default = 1,
+  Callback = function(value12)
+    aimbotKeybindKeybind:SetValue(aimbotKeybindKeybind.Value, value12)
+  end,
+})
+
+v12.Aimbot:AddSection("Aimbot Settings")
+
+v12.Aimbot:CreateDropdown("AimbotMode", {
+  Title = "Aimbot Mode",
+  Values = { "Camera", "Mouse" },
+  Default = 1,
+  Callback = function(value13) v67.AimMode = value13 end,
+})
+
+v12.Aimbot:CreateDropdown("AimbotTargetPart", {
+  Title = "Target Part",
+  Values = { "Head", "HumanoidRootPart" },
+  Default = 1,
+  Callback = function(value14) v67.TargetPart = value14 end,
+})
+
+v12.Aimbot:CreateSlider("AimbotMaxDistance", {
+  Title = "Max 3D Distance",
+  Default = 500,
+  Min = 10,
+  Max = 2000,
+  Rounding = 0,
+  Callback = function(value15) v67.MaxDistance = tonumber(value15) end,
+})
+
+v12.Aimbot:CreateSlider("AimbotSensitivity", {
+  Title = "Smoothing/Sensitivity",
+  Default = 0.5,
+  Min = 0.01,
+  Max = 1,
+  Rounding = 2,
+  Callback = function(value16) v67.Sensitivity = tonumber(value16) end,
+})
+
+v12.Aimbot:CreateToggle("AimbotFOVToggle", {
+  Title = "FOV Circle",
+  Default = false,
+  Callback = function(value17) v67.FOVEnabled = value17 end,
+})
+
+v12.Aimbot:CreateSlider("AimbotFOVRadius", {
+  Title = "FOV Radius",
+  Default = 100,
+  Min = 30,
+  Max = 500,
+  Rounding = 0,
+  Callback = function(value18) v67.FOVRadius = tonumber(value18) end,
+})
+
+getgenv().silentAimEnabled = false
+getgenv().silentAimTargetPart = "Head"
+
+v12.Aimbot:AddSection("Silent Aim")
+
+v12.Aimbot:CreateToggle("SilentAimToggle", {
+  Title = "Enable Silent Aim",
+  Default = false,
+  Callback = function(value19) getgenv().silentAimEnabled = value19 end,
+})
+
+v12.Aimbot:CreateDropdown("SilentAimPart", {
+  Title = "Target Part",
+  Values = { "Head", "HumanoidRootPart" },
+  Default = 1,
+  Callback = function(value20) getgenv().silentAimTargetPart = value20 end,
+})
+
+getgenv().silentAimMaxDistance = 400
+
+v12.Aimbot:CreateSlider("SilentAimMaxDistance", {
+  Title = "Max Distance",
+  Default = 400,
+  Min = 50,
+  Max = 2000,
+  Rounding = 0,
+  Callback = function(value21) getgenv().silentAimMaxDistance = tonumber(value21) end,
+})
+
+v12.Aimbot:CreateKeybind("SilentAimKeybind", {
+  Title = "Toggle Silent Aim",
+  Mode = "Toggle",
+  Default = "None",
+  Callback = function() options.SilentAimToggle:SetValue(not options.SilentAimToggle.Value) end,
+})
+
+local function f26()
+  local huge2 = math.huge
+  local getMouseLocation2 = v18:GetMouseLocation()
+  local vector = Vector2.new(currentCamera.ViewportSize.X / 2, currentCamera.ViewportSize.Y / 2)
+  local v68 = v67.AimMode == "Mouse" and getMouseLocation2 or vector
+  local character7 = localPlayer.Character
+  local humanoidRootPart4 = character7 and character7:FindFirstChild("HumanoidRootPart")
+
+  if not humanoidRootPart4 then
+    return nil
+  end
+
+  local v69
+
+  for index6, value22 in ipairs(v15:GetPlayers()) do
+    if value22 ~= localPlayer and value22.Character
+      and value22.Character:FindFirstChild(v67.TargetPart) then
+      local humanoid6 = value22.Character:FindFirstChild("Humanoid")
+
+      if humanoid6 and humanoid6.Health > 0 then
+        if not (value22.Team ~= nil and value22.Team == localPlayer.Team) then
+          local v70 = value22.Character[v67.TargetPart]
+
+          if (v70.Position - humanoidRootPart4.Position).Magnitude <= v67.MaxDistance then
+            local v71, v72 = currentCamera:WorldToViewportPoint(v70.Position)
+
+            if v72 then
+              local magnitude2 = (Vector2.new(v71.X, v71.Y) - v68).Magnitude
+
+              if v67.FOVEnabled and magnitude2 > v67.FOVRadius then
+              elseif magnitude2 < huge2 then
+                v69 = v70
+                huge2 = magnitude2
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+
+  return v69
+end
+
+local circle = Drawing.new("Circle")
+circle.Visible = false
+circle.Thickness = 1.5
+circle.Color = Color3.fromRGB(255, 255, 255)
+circle.Transparency = 0.8
+circle.Radius = 100
+circle.NumSides = 64
+
+v16.RenderStepped:Connect(function()
+  if v67.FOVEnabled and v67.Enabled then
+    circle.Visible = true
+    circle.Radius = v67.FOVRadius
+
+    if v67.AimMode == "Camera" then
+      circle.Position = Vector2.new(
+        currentCamera.ViewportSize.X / 2, currentCamera.ViewportSize.Y / 2
+      )
+    else
+      circle.Position = v18:GetMouseLocation()
+    end
+  else
+    circle.Visible = false
+  end
+
+  if v67.Enabled and options.AimbotKeybind:GetState() then
+    local v73 = f26()
+
+    if v73 then
+      if v67.AimMode == "Camera" then
+        local cframe = currentCamera.CFrame
+
+        currentCamera.CFrame = cframe:Lerp(
+          CFrame.lookAt(cframe.Position, v73.Position), v67.Sensitivity
+        )
+      else
+        local worldToViewportPoint = currentCamera:WorldToViewportPoint(v73.Position)
+        local getMouseLocation3 = v18:GetMouseLocation()
+
+        local v74 = (Vector2.new(worldToViewportPoint.X, worldToViewportPoint.Y)
+            - getMouseLocation3)
+          * v67.Sensitivity
+
+        mousemoverel(v74.X, v74.Y)
+      end
+    end
+  end
+end)
+
+getgenv().espEnemies = true
+getgenv().espTeamMates = false
+getgenv().espTracers = false
+
+local v75 = {}
+
+local function f27()
+  local line = Drawing.new("Line")
+  line.Visible = false
+  line.From = Vector2.new(0, 0)
+  line.To = Vector2.new(0, 0)
+  line.Thickness = 1.5
+  line.Transparency = 0.8
+
+  return line
+end
+
+local v76 = {
+  Enabled = false,
+  Color = Color3.fromRGB(255, 50, 50),
+  OutlineColor = Color3.fromRGB(0, 0, 0),
+  FillTransparency = 0.45,
+  OutlineTransparency = 0,
+}
+
+local chamsContainer = Instance.new("Folder")
+chamsContainer.Name = "ChamsContainer"
+
+local function f28(p34)
+  p34.CharacterAdded:Connect(function(character8)
+    character8:WaitForChild("HumanoidRootPart")
+    task.wait(0.2)
+    v75[p34] = { tracer = f27(), character = character8 }
+  end)
+
+  p34.CharacterRemoving:Connect(function()
+    if v75[p34] then
+      if v75[p34].tracer then
+        pcall(function() v75[p34].tracer:Remove() end)
+      end
+
+      v75[p34] = nil
+    end
+  end)
+end
+
+chamsContainer.Parent = coreGui
+
+local function f29(p35)
+  local function f30(p36)
+    if not p36 then
+      return
+    else
+      local v77 = "hx_" .. p35.UserId
+
+      local findFirstChild2 = chamsContainer:FindFirstChild(v77) or Instance.new("Highlight")
+      findFirstChild2.Name = v77
+      findFirstChild2.Adornee = p36
+      findFirstChild2.FillColor = v76.Color
+      findFirstChild2.OutlineColor = v76.OutlineColor
+      findFirstChild2.FillTransparency = v76.FillTransparency
+      findFirstChild2.OutlineTransparency = v76.OutlineTransparency
+      findFirstChild2.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+      findFirstChild2.Parent = chamsContainer
+      findFirstChild2.Enabled = false
+
+      return
+    end
+  end
+
+  p35.CharacterAdded:Connect(f30)
+
+  if p35.Character then
+    f30(p35.Character)
+  end
+end
+
+for key6, value23 in pairs(v15:GetPlayers()) do
+  if value23 ~= localPlayer then
+    f28(value23)
+  end
+end
+
+v15.PlayerAdded:Connect(function(player)
+  if player ~= localPlayer then
+    f28(player)
+  end
+end)
+
+v15.PlayerRemoving:Connect(function(player2)
+  local v78
+
+  if v75[player2] then
+    v78 = v75[player2]
+
+    if v78.tracer then
+      pcall(function() v78.tracer:Remove() end)
+    end
+
+    if v78.highlight then
+      v78.highlight:Destroy()
+    end
+
+    if v78.billboard then
+      v78.billboard:Destroy()
+    end
+
+    v75[player2] = nil
+  end
+end)
+
+local v79 = { ESPTeamCheck = true, MaxESPDistance = 2000 }
+
+v12.ESP:AddSection("Main ESP")
+
+v12.ESP:CreateToggle("ESPToggle", {
+  Title = "ESP",
+  Default = true,
+  Callback = function(value24)
+    getgenv().espEnemies = value24
+
+    if not value24 then
+      for index7, value25 in ipairs(chamsContainer:GetChildren()) do
+        if value25:IsA("Highlight") then
+          value25.Enabled = false
+        end
+      end
+    end
+  end,
+})
+
+v12.ESP:CreateKeybind("ESPKeybind", {
+  Title = "ESP Toggle Key",
+  Mode = "Toggle",
+  Default = "E",
+  Callback = function() options.ESPToggle:SetValue(not options.ESPToggle.Value) end,
+})
+
+v12.ESP:AddSection("ESP Settings")
+
+v12.ESP:CreateToggle("DisplayTeam", {
+  Title = "Display Team",
+  Default = false,
+  Callback = function(value26) getgenv().espTeamMates = value26 end,
+})
+
+v12.ESP:CreateToggle("Tracers", {
+  Title = "Tracers",
+  Default = false,
+  Callback = function(value27)
+    getgenv().espTracers = value27
+    getgenv().espTracerRange = value27 and 300 or 0
+  end,
+})
+
+v12.ESP:AddSection("Chams")
+
+v12.ESP:CreateToggle("chams_enabled", {
+  Title = "Enabled",
+  Default = false,
+  Callback = function(value28)
+    v76.Enabled = value28
+    local espEnemies = value28 and getgenv().espEnemies
+    local getPlayers = v13.Players:GetPlayers()
+
+    for j = 1, #getPlayers do
+      local v80 = getPlayers[j]
+
+      if v80 ~= localPlayer then
+        local findFirstChild3 = chamsContainer:FindFirstChild("hx_" .. v80.UserId)
+
+        if findFirstChild3 then
+          findFirstChild3.Enabled = espEnemies
+        end
+      end
+    end
+  end,
+})
+
+v12.ESP:CreateColorpicker("chams_color", {
+  Title = "Fill Color",
+  Default = Color3.fromRGB(255, 50, 50),
+  Callback = function(value29) v76.Color = value29 end,
+})
+
+v12.ESP:CreateColorpicker("chams_outline_color", {
+  Title = "Outline Color",
+  Default = Color3.fromRGB(0, 0, 0),
+  Callback = function(value30) v76.OutlineColor = value30 end,
+})
+
+v12.ESP:CreateSlider("chams_fill_transparency", {
+  Title = "Fill Transparency",
+  Default = 0.45,
+  Min = 0,
+  Max = 1,
+  Rounding = 2,
+  Callback = function(value31) v76.FillTransparency = value31 end,
+})
+
+v12.ESP:CreateSlider("chams_outline_transparency", {
+  Title = "Outline Transparency",
+  Default = 0,
+  Min = 0,
+  Max = 1,
+  Rounding = 2,
+  Callback = function(value32) v76.OutlineTransparency = value32 end,
+})
+
+v12.ESP:AddSection("Checks")
+
+v12.ESP:CreateToggle("esp_team_check", {
+  Title = "Team Check",
+  Default = true,
+  Callback = function(value33) v79.ESPTeamCheck = value33 end,
+})
+
+v12.ESP:CreateSlider("esp_max_distance", {
+  Title = "Max Distance",
+  Default = 2000,
+  Min = 100,
+  Max = 5000,
+  Rounding = 0,
+  Callback = function(value34) v79.MaxESPDistance = value34 end,
+})
+
+for key7, value35 in pairs(v15:GetPlayers()) do
+  if value35 ~= localPlayer then
+    f29(value35)
+  end
+end
+
+v15.PlayerAdded:Connect(function(player3)
+  if player3 ~= localPlayer then
+    f29(player3)
+  end
+end)
+
+v16.RenderStepped:Connect(function()
+  local character9 = localPlayer.Character
+  local humanoidRootPart5 = character9 and character9:FindFirstChild("HumanoidRootPart")
+
+  for key8, value36 in pairs(v75) do
+    local character10 = value36.character
+
+    local humanoid7 = character10
+    humanoid7 = character10 and character10:FindFirstChild("Humanoid")
+
+    local humanoidRootPart6 = character10
+    humanoidRootPart6 = character10 and character10:FindFirstChild("HumanoidRootPart")
+
+    local v81 = humanoid7 and humanoid7.Health > 0
+    local v82 = key8.Team ~= nil and key8.Team == localPlayer.Team
+    local v83 = false
+
+    if getgenv().espEnemies and not v82 then
+      v83 = true
+    elseif getgenv().espTeamMates and v82 then
+      v83 = true
+    end
+
+    if v83 and humanoidRootPart6 and humanoidRootPart5 and v81 then
+      if getgenv().espTracers and currentCamera then
+        local magnitude3 = (humanoidRootPart5.Position - humanoidRootPart6.Position).Magnitude
+
+        local v84 = (getgenv().espTracerRange or 0) <= 0
+          or magnitude3 <= getgenv().espTracerRange
+
+        local v85, v86 = currentCamera:WorldToViewportPoint(humanoidRootPart6.Position)
+
+        if v86 and v84 then
+          value36.tracer.Visible = true
+
+          value36.tracer.From = Vector2.new(
+            currentCamera.ViewportSize.X / 2, currentCamera.ViewportSize.Y
+          )
+
+          value36.tracer.To = Vector2.new(v85.X, v85.Y)
+
+          local tracer = value36.tracer
+          tracer.Color = v82 and Color3.fromRGB(30, 214, 134) or Color3.fromRGB(255, 41, 121)
+        else
+          value36.tracer.Visible = false
+        end
+      else
+        value36.tracer.Visible = false
+      end
+    elseif value36.tracer then
+      value36.tracer.Visible = false
+    end
+  end
+
+  if v76.Enabled and getgenv().espEnemies then
+    local getPlayers2 = v15:GetPlayers()
+
+    for k = 1, #getPlayers2 do
+      local v87 = getPlayers2[k]
+
+      if v87 == localPlayer then
+      else
+        local v88 = "hx_" .. v87.UserId
+        local findFirstChild4 = chamsContainer:FindFirstChild(v88)
+
+        if not findFirstChild4 then
+          f29(v87)
+          findFirstChild4 = chamsContainer:FindFirstChild(v88)
+        end
+
+        if findFirstChild4 then
+          findFirstChild4.FillColor = v76.Color
+          findFirstChild4.OutlineColor = v76.OutlineColor
+          findFirstChild4.FillTransparency = v76.FillTransparency
+          findFirstChild4.OutlineTransparency = v76.OutlineTransparency
+          findFirstChild4.Enabled = true
+
+          if not v87.Character
+            or v79.ESPTeamCheck and v87.Team ~= nil and v87.Team == localPlayer.Team then
+            findFirstChild4.Enabled = false
+          elseif humanoidRootPart5 then
+            local character11 = v87.Character
+
+            local humanoidRootPart7 = character11
+            humanoidRootPart7 = character11 and v87.Character:FindFirstChild("HumanoidRootPart")
+
+            if humanoidRootPart7 then
+              findFirstChild4.Enabled = (humanoidRootPart7.Position - humanoidRootPart5.Position).Magnitude
+                <= v79.MaxESPDistance
+            else
+              findFirstChild4.Enabled = false
+            end
+          end
+        end
+      end
+    end
+  else
+    for index8, value37 in ipairs(chamsContainer:GetChildren()) do
+      if value37:IsA("Highlight") then
+        value37.Enabled = false
+      end
+    end
+  end
+end)
+
+getgenv().autoFarmDuels = false
+
+v12.AutoFarm:AddSection("Auto Farm Options")
+
+v12.AutoFarm:CreateToggle("AutoFarmDuels", {
+  Title = "Auto Farm Duels",
+  Default = false,
+  Callback = function(value38)
+    getgenv().autoFarmDuels = value38
+
+    if value38 then
+      if not getgenv().killLoop then
+        getgenv().killLoop = {}
+      end
+
+      if not getgenv().killLoop.knife then
+        getgenv().killLoop.knife = true
+        v21["killall.lua"] = nil
+        f25("killall.lua")
+      end
+    elseif getgenv().killLoop and getgenv().killLoop.knife then
+      getgenv().killLoop.knife = false
+      local killallLua = v21["killall.lua"]
+
+      if killallLua then
+        f24(killallLua)
+        v21["killall.lua"] = nil
+      end
+    end
+  end,
+})
+
+v16.Heartbeat:Connect(function()
+  if getgenv().autoFarmDuels then
+    if localPlayer:GetAttribute("Match") then
+      return
+    else
+      local lobby = v17:FindFirstChild("Lobby")
+      local duelRingsGroup = lobby and lobby:FindFirstChild("DuelRingsGroup")
+
+      if not duelRingsGroup then
+        return
+      end
+
+      for index9, value39 in ipairs(duelRingsGroup:GetChildren()) do
+        if value39.Name == "DuelRing_1v1" then
+          local findFirstChild5 = value39:FindFirstChild("Pad", true)
+
+          local findFirstChild6 = findFirstChild5
+          findFirstChild6 = findFirstChild5 or value39:FindFirstChild("DuelPad", true)
+
+          if findFirstChild6 and localPlayer.Character
+            and localPlayer.Character:FindFirstChild("HumanoidRootPart") then
+            localPlayer.Character.HumanoidRootPart.CFrame = findFirstChild6.CFrame
+              + Vector3.new(0, 3, 0)
+
+            return
+          end
+        end
+      end
+
+      return
+    end
+  else
+    return
+  end
+end)
+
+v12.Rage:AddSection("Kill All")
+
+v12.Rage:CreateButton({
+  Title = "[Knife] Kill All",
+  Callback = function()
+    getgenv().killButton.knife = true
+    v21["killall.lua"] = nil
+    f25("killall.lua")
+  end,
+})
+
+v12.Rage:CreateButton({
+  Title = "[Gun] Kill All",
+  Callback = function()
+    getgenv().killButton.gun = true
+    v21["killall.lua"] = nil
+    f25("killall.lua")
+  end,
+})
+
+v12.Rage:CreateToggle("LoopKnife", {
+  Title = "[Knife] Loop Kill All",
+  Default = false,
+  Callback = function(value40)
+    getgenv().killLoop.knife = value40
+
+    if value40 then
+      v21["killall.lua"] = nil
+      f25("killall.lua")
+    else
+      local killallLua2 = v21["killall.lua"]
+
+      if killallLua2 then
+        f24(killallLua2)
+        v21["killall.lua"] = nil
+      end
+    end
+  end,
+})
+
+v12.Rage:CreateToggle("LoopGun", {
+  Title = "[Gun] Loop Kill All",
+  Default = false,
+  Callback = function(value41)
+    getgenv().killLoop.gun = value41
+
+    if value41 then
+      v21["killall.lua"] = nil
+      f25("killall.lua")
+    else
+      local killallLua3 = v21["killall.lua"]
+
+      if killallLua3 then
+        f24(killallLua3)
+        v21["killall.lua"] = nil
+      end
+    end
+  end,
+})
+
+v12.Rage:AddSection("Triggerbot Settings")
+
+local function f31(p37)
+  local character12 = localPlayer.Character
+
+  if character12 then
+    for index10, value42 in ipairs(character12:GetChildren()) do
+      if value42:IsA("Tool") and value42:GetAttribute("EquipAnimation") == p37 then
+        return value42
+      end
+    end
+
+    return
+  end
+end
+
+local v89 = 0.1
+
+local function f32(p38, p39)
+  local v90 = f31(v20.GUN)
+  local worldPosition2, v91
+
+  if v90 then
+    local findFirstChild7 = v90:FindFirstChild("Muzzle", true)
+
+    if findFirstChild7 then
+      if p38 and p38:IsDescendantOf(v17) then
+        worldPosition2 = findFirstChild7.WorldPosition
+        v91 = p38.Position + Vector3.new(0, 2, 0)
+        p39:LoadAnimation(shoot):Play()
+        local fire2 = v90:FindFirstChild("Fire")
+
+        if fire2 then
+          fire2:Play()
+        end
+
+        pcall(function() v19(worldPosition2, v91, "Default") end)
+
+        local raycastParams3 = RaycastParams.new()
+        raycastParams3.IgnoreWater = true
+        raycastParams3.FilterType = Enum.RaycastFilterType.Blacklist
+        raycastParams3.FilterDescendantsInstances = { localPlayer.Character }
+
+        local v92 = v91 - worldPosition2
+        local raycast3 = v17:Raycast(worldPosition2, v92.Unit * v92.Magnitude, raycastParams3)
+
+        if not raycast3 or raycast3.Instance:IsDescendantOf(p38.Parent) then
+          shootGun:FireServer(worldPosition2, v91, p38, v91)
+        end
+      end
+    end
+  end
+end
+
+local function f33(p40)
+  local v93 = 251
+  local v94 = f31(v20.GUN)
+  local v95, v96
+
+  if v94 then
+    if v94:FindFirstChild("Muzzle", true) then
+      for index11, value43 in ipairs(v15:GetPlayers()) do
+        if value43 ~= localPlayer and value43.Character and value43.Character.Parent
+          and (not (value43.Team and localPlayer.Team) or value43.Team ~= localPlayer.Team) then
+          local character13 = value43.Character
+          local humanoid8 = character13:FindFirstChild("Humanoid")
+          local humanoidRootPart8 = character13:FindFirstChild("HumanoidRootPart")
+
+          if humanoid8 and humanoid8.Health > 0 and humanoidRootPart8 then
+            local magnitude4 = (humanoidRootPart8.Position - p40.Position).Magnitude
+
+            if magnitude4 < v93 then
+              v96 = value43
+              v95 = humanoidRootPart8
+              v93 = magnitude4
+            end
+          end
+        end
+      end
+
+      return v96, v95
+    end
+
+    return
+  end
+end
+
+local connect3
+
+v12.Rage:CreateToggle("AutoShootToggle", {
+  Title = "Auto Shoot (Triggerbot)",
+  Default = false,
+  Callback = function(value44)
+    local v97 = value44 and not connect3
+    local v98
+
+    if v97 then
+      v98 = 0
+
+      connect3 = v16.Heartbeat:Connect(function(delta)
+        v98 = v98 + delta
+
+        if v98 >= v89 then
+          v98 = 0
+          local character14 = localPlayer.Character
+
+          if character14 then
+            local humanoidRootPart9 = character14:FindFirstChild("HumanoidRootPart")
+            local humanoid9 = character14:FindFirstChild("Humanoid")
+
+            local animator4 = humanoid9
+            animator4 = humanoid9 and (humanoid9:FindFirstChild("Animator") or humanoid9)
+
+            if humanoidRootPart9 and humanoid9 and animator4 then
+              local v99, v100 = f33(humanoidRootPart9)
+
+              if v100 then
+                f32(v100, animator4)
+              end
+            end
+          end
+        end
+      end)
+    elseif not value44 and connect3 then
+      connect3:Disconnect()
+      connect3 = nil
+    end
+  end,
+})
+
+v12.Rage:CreateKeybind("AutoShootKeybind", {
+  Title = "Triggerbot Toggle Key",
+  Mode = "Toggle",
+  Default = "T",
+  Callback = function() options.AutoShootToggle:SetValue(not options.AutoShootToggle.Value) end,
+})
+
+v12.Rage:CreateSlider("AutoShootDelay", {
+  Title = "Auto Shoot Delay",
+  Default = v89,
+  Min = 0.1,
+  Max = 10,
+  Rounding = 2,
+  Callback = function(value45) v89 = tonumber(value45) end,
+})
+
+
+v12.Rage:AddSection("Kill Aura")
+
+v12.Rage:CreateToggle("KillAuraToggle", {
+  Title = "Enable Kill Aura",
+  Default = false,
+  Callback = function(value)
+    getgenv().killAuraEnabled = value
+
+    if value then
+      v21["killaura.lua"] = nil
+      f25("killaura.lua")
+    end
+  end,
+})
+
+v12.Rage:CreateSlider("KillAuraRange", {
+  Title = "Kill Aura Range",
+  Default = 15,
+  Min = 5,
+  Max = 100,
+  Rounding = 0,
+  Callback = function(value) getgenv().killAuraRange = tonumber(value) end,
+})
+
+v12.Rage:CreateKeybind("KillAuraKeybind", {
+  Title = "Kill Aura Toggle Key",
+  Mode = "Toggle",
+  Default = "None",
+  Callback = function() options.KillAuraToggle:SetValue(not options.KillAuraToggle.Value) end,
+})
+local v101 = {
+  Enabled = false,
+  ShowHitboxes = false,
+  Size = 5,
+  Color = Color3.fromRGB(255, 0, 0),
+  Transparency = 0.5,
+}
+
+local v102 = {}
+
+local function f34()
+  while v101.Enabled do
+    task.wait(0.1)
+
+    for key9, value46 in pairs(v15:GetPlayers()) do
+      local v103 = value46
+
+      if v103 ~= localPlayer and v103.Team ~= localPlayer.Team then
+        local character15 = v103.Character
+        local humanoid10 = character15 and character15:FindFirstChild("Humanoid")
+
+        if character15 then
+          local humanoidRootPart10 = character15:FindFirstChild("HumanoidRootPart")
+
+          if humanoidRootPart10 then
+            if not v102[v103] then
+              v102[v103] = {
+                Size = humanoidRootPart10.Size,
+                Transparency = humanoidRootPart10.Transparency,
+                Color = humanoidRootPart10.Color,
+              }
+            end
+
+            pcall(function()
+              if humanoid10 and humanoid10.Health > 0 then
+                humanoidRootPart10.Size = Vector3.new(v101.Size, v101.Size, v101.Size)
+                humanoidRootPart10.CanCollide = false
+                humanoidRootPart10.Transparency = v101.ShowHitboxes and v101.Transparency or 1
+                humanoidRootPart10.Color = v101.Color
+              else
+                humanoidRootPart10.Size = v102[v103].Size
+                humanoidRootPart10.Transparency = v102[v103].Transparency
+                humanoidRootPart10.Color = v102[v103].Color
+              end
+            end)
+          end
+        end
+      end
+    end
+  end
+
+  for key10, value47 in pairs(v15:GetPlayers()) do
+    local v104 = value47
+
+    if v104 ~= localPlayer and v104.Team ~= localPlayer.Team then
+      local character16 = v104.Character
+
+      if character16 then
+        local humanoidRootPart11 = character16:FindFirstChild("HumanoidRootPart")
+
+        if humanoidRootPart11 and v102[v104] then
+          pcall(function()
+            humanoidRootPart11.Size = v102[v104].Size
+            humanoidRootPart11.Transparency = v102[v104].Transparency
+            humanoidRootPart11.Color = v102[v104].Color
+          end)
+        end
+      end
+    end
+  end
+
+  v102 = {}
+end
+
+local function f35(p41)
+  p41.CharacterAdded:Connect(function(character17)
+    if v101.Enabled then
+      local waitForChild5 = character17:WaitForChild("HumanoidRootPart", 2)
+
+      if waitForChild5 and p41 ~= localPlayer and p41.Team ~= localPlayer.Team then
+        v102[p41] = {
+          Size = waitForChild5.Size,
+          Transparency = waitForChild5.Transparency,
+          Color = waitForChild5.Color,
+        }
+
+        waitForChild5.Size = Vector3.new(v101.Size, v101.Size, v101.Size)
+        waitForChild5.CanCollide = false
+        waitForChild5.Transparency = v101.ShowHitboxes and v101.Transparency or 1
+        waitForChild5.Color = v101.Color
+      end
+    end
+  end)
+end
+
+v12.Hitboxes:AddSection("Main Hitboxes")
+
+v12.Hitboxes:CreateToggle("HitboxToggle", {
+  Title = "Enable Hitbox",
+  Default = false,
+  Callback = function(value48)
+    v101.Enabled = value48
+
+    if value48 then
+      for index12, value49 in ipairs(v15:GetPlayers()) do
+        f35(value49)
+      end
+
+      v15.PlayerAdded:Connect(f35)
+      task.spawn(f34)
+    else
+      v102 = {}
+    end
+  end,
+})
+
+v12.Hitboxes:CreateKeybind("HitboxKeybind", {
+  Title = "Hitbox Toggle Key",
+  Mode = "Toggle",
+  Default = "H",
+  Callback = function() options.HitboxToggle:SetValue(not options.HitboxToggle.Value) end,
+})
+
+v12.Hitboxes:AddSection("Hitbox Settings")
+
+v12.Hitboxes:CreateToggle("ShowToggle", {
+  Title = "Show hitboxes",
+  Default = false,
+  Callback = function(value50)
+    v101.ShowHitboxes = value50
+
+    for key11, value51 in pairs(v15:GetPlayers()) do
+      if value51 ~= localPlayer and value51.Team ~= localPlayer.Team then
+        local character18 = value51.Character
+
+        if character18 then
+          local humanoidRootPart12 = character18:FindFirstChild("HumanoidRootPart")
+
+          if humanoidRootPart12 then
+            humanoidRootPart12.Transparency = value50 and v101.Transparency or 1
+          end
+        end
+      end
+    end
+  end,
+})
+
+v12.Hitboxes:CreateSlider("SizeToggle", {
+  Title = "Hitbox Size",
+  Default = 5,
+  Min = 1,
+  Max = 250,
+  Rounding = 1,
+  Callback = function(value52)
+    v101.Size = value52
+
+    for key12, value53 in pairs(v15:GetPlayers()) do
+      if value53 ~= localPlayer and value53.Team ~= localPlayer.Team then
+        local character19 = value53.Character
+
+        if character19 then
+          local humanoidRootPart13 = character19:FindFirstChild("HumanoidRootPart")
+
+          if humanoidRootPart13 then
+            humanoidRootPart13.Size = Vector3.new(value52, value52, value52)
+          end
+        end
+      end
+    end
+  end,
+})
+
+v12.Hitboxes:CreateColorpicker("ColorToggle", {
+  Title = "Hitbox Color",
+  Default = Color3.fromRGB(255, 0, 0),
+}):OnChanged(function()
+  local value54 = options.ColorToggle.Value
+  v101.Color = value54
+
+  for key13, value55 in pairs(v15:GetPlayers()) do
+    if value55 ~= localPlayer and value55.Team ~= localPlayer.Team then
+      local character20 = value55.Character
+
+      if character20 then
+        local humanoidRootPart14 = character20:FindFirstChild("HumanoidRootPart")
+
+        if humanoidRootPart14 then
+          humanoidRootPart14.Color = value54
+        end
+      end
+    end
+  end
+end)
+
+v12.Hitboxes:CreateSlider("Trans", {
+  Title = "Hitbox Transparency",
+  Default = 0.5,
+  Min = 0,
+  Max = 1,
+  Rounding = 1,
+  Callback = function(value56)
+    v101.Transparency = value56
+
+    for key14, value57 in pairs(v15:GetPlayers()) do
+      if value57 ~= localPlayer and value57.Team ~= localPlayer.Team then
+        local character21 = value57.Character
+
+        if character21 then
+          local humanoidRootPart15 = character21:FindFirstChild("HumanoidRootPart")
+
+          if humanoidRootPart15 then
+            humanoidRootPart15.Transparency = v101.ShowHitboxes and value56 or 1
+          end
+        end
+      end
+    end
+  end,
+})
+
+v12.Weapon:AddSection("Gun Mods")
+
+v12.Weapon:CreateToggle("GunCooldownOverride", {
+  Title = "Override Gun Cooldown",
+  Default = false,
+  Callback = function(value58) getgenv().weaponMods.gunCooldownOverride = value58 end,
+})
+
+v12.Weapon:CreateSlider("GunCooldownValue", {
+  Title = "Gun Cooldown Value",
+  Default = 0,
+  Min = 0,
+  Max = 5,
+  Rounding = 1,
+  Callback = function(value59) getgenv().weaponMods.gunCooldownValue = tonumber(value59) end,
+})
+
+v12.Weapon:CreateKeybind("GunCooldownKeybind", {
+  Title = "Toggle Gun Cooldown Override",
+  Mode = "Toggle",
+  Default = "None",
+  Callback = function()
+    options.GunCooldownOverride:SetValue(not options.GunCooldownOverride.Value)
+  end,
+})
+
+v12.Weapon:AddSection("Knife Mods")
+
+v12.Weapon:CreateToggle("KnifeThrowSpeedOverride", {
+  Title = "Override Knife Throw Speed",
+  Default = false,
+  Callback = function(value60) getgenv().weaponMods.knifeThrowSpeedOverride = value60 end,
+})
+
+v12.Weapon:CreateSlider("KnifeThrowSpeedValue", {
+  Title = "Knife Throw Speed",
+  Default = 100,
+  Min = 50,
+  Max = 500,
+  Rounding = 1,
+  Callback = function(value61) getgenv().weaponMods.knifeThrowSpeedValue = tonumber(value61) end,
+})
+
+v12.Weapon:CreateKeybind("KnifeThrowSpeedKeybind", {
+  Title = "Toggle Knife Throw Speed Override",
+  Mode = "Toggle",
+  Default = "None",
+  Callback = function()
+    options.KnifeThrowSpeedOverride:SetValue(not options.KnifeThrowSpeedOverride.Value)
+  end,
+})
+
+v12.Weapon:CreateToggle("KnifeCooldownOverride", {
+  Title = "Override Knife Throw Cooldown",
+  Default = false,
+  Callback = function(value62) getgenv().weaponMods.knifeCooldownOverride = value62 end,
+})
+
+v12.Weapon:CreateSlider("KnifeCooldownValue", {
+  Title = "Knife Throw Cooldown Value",
+  Default = 0,
+  Min = 0,
+  Max = 5,
+  Rounding = 1,
+  Callback = function(value63) getgenv().weaponMods.knifeCooldownValue = tonumber(value63) end,
+})
+
+v12.Weapon:CreateKeybind("KnifeCooldownKeybind", {
+  Title = "Toggle Knife Cooldown Override",
+  Mode = "Toggle",
+  Default = "None",
+  Callback = function()
+    options.KnifeCooldownOverride:SetValue(not options.KnifeCooldownOverride.Value)
+  end,
+})
+
+v16.Heartbeat:Connect(function()
+  local backpack2 = localPlayer:FindFirstChild("Backpack")
+  local character22 = localPlayer.Character
+  local v105 = {}
+
+  if backpack2 then
+    for index13, value64 in ipairs(backpack2:GetChildren()) do
+      if value64:IsA("Tool") then
+        table.insert(v105, value64)
+      end
+    end
+  end
+
+  if character22 then
+    for index14, value65 in ipairs(character22:GetChildren()) do
+      if value65:IsA("Tool") then
+        table.insert(v105, value65)
+      end
+    end
+  end
+
+  for index15, value66 in ipairs(v105) do
+    local v106 = value66:GetAttribute("EquipAnimation") == "Gun_Equip"
+    local v107 = value66:GetAttribute("EquipAnimation") == "Knife_Equip"
+
+    if not v106 and not v107 then
+    else
+      if not OriginalWeaponAttrs[value66] then
+        OriginalWeaponAttrs[value66] = {}
+      end
+
+      local v108 = OriginalWeaponAttrs[value66]
+      local gunCooldownOverride = v106 and getgenv().weaponMods.gunCooldownOverride
+      local knifeCooldownOverride = v107 and getgenv().weaponMods.knifeCooldownOverride
+      local knifeThrowSpeedOverride = v107 and getgenv().weaponMods.knifeThrowSpeedOverride
+
+      if gunCooldownOverride or knifeCooldownOverride or knifeThrowSpeedOverride then
+        if gunCooldownOverride then
+          if v108.Cooldown == nil then
+            v108.Cooldown = value66:GetAttribute("Cooldown")
+          end
+
+          value66:SetAttribute("Cooldown", getgenv().weaponMods.gunCooldownValue)
+        end
+
+        if knifeCooldownOverride then
+          if v108.Cooldown == nil then
+            v108.Cooldown = value66:GetAttribute("Cooldown")
+          end
+
+          value66:SetAttribute("Cooldown", getgenv().weaponMods.knifeCooldownValue)
+        end
+
+        if knifeThrowSpeedOverride then
+          if v108.ThrowSpeed == nil then
+            v108.ThrowSpeed = value66:GetAttribute("ThrowSpeed")
+          end
+
+          value66:SetAttribute("ThrowSpeed", getgenv().weaponMods.knifeThrowSpeedValue)
+        end
+      else
+        if v107 then
+          value66:SetAttribute("Cooldown", 1.5)
+        elseif v106 and v108.Cooldown ~= nil then
+          value66:SetAttribute("Cooldown", v108.Cooldown)
+        end
+
+        if v108.ThrowSpeed ~= nil then
+          value66:SetAttribute("ThrowSpeed", v108.ThrowSpeed)
+          v108.ThrowSpeed = nil
+        end
+
+        v108.Cooldown = nil
+
+        if not next(v108) then
+          OriginalWeaponAttrs[value66] = nil
+        end
+      end
+    end
+  end
+end)
+
+getgenv().cooldownEnabled = false
+getgenv().cooldownValue = 0
+
+v12.Player:AddSection("Player Modifiers")
+
+v12.Player:CreateToggle("CooldownToggle", {
+  Title = "Set Cooldown (Legacy, use Weapon Mods tab)",
+  Default = false,
+  Callback = function(value67) getgenv().cooldownEnabled = value67 end,
+})
+
+v12.Player:CreateSlider("CooldownValueSlider", {
+  Title = "Cooldown Value",
+  Default = 0,
+  Min = 0,
+  Max = 5,
+  Rounding = 1,
+  Callback = function(value68) getgenv().cooldownValue = tonumber(value68) end,
+})
+
+getgenv().spinEnabled = false
+getgenv().spinSpeed = 100
+getgenv().modsRequireMatch = true
+
+v12.Player:CreateToggle("SpinToggle", {
+  Title = "Spin",
+  Default = false,
+  Callback = function(value69)
+    getgenv().spinEnabled = value69
+    local character23 = localPlayer.Character
+
+    if character23 then
+      local humanoidRootPart16 = character23:FindFirstChild("HumanoidRootPart")
+
+      if humanoidRootPart16 then
+        for index16, value70 in ipairs(humanoidRootPart16:GetChildren()) do
+          if value70.Name == "Spinning" then
+            value70:Destroy()
+          end
+        end
+
+        if value69 and (not getgenv().modsRequireMatch or localPlayer:GetAttribute("Match")) then
+          local spinning = Instance.new("BodyAngularVelocity")
+          spinning.Name = "Spinning"
+          spinning.Parent = humanoidRootPart16
+          spinning.MaxTorque = Vector3.new(0, math.huge, 0)
+          spinning.AngularVelocity = Vector3.new(0, getgenv().spinSpeed / 10, 0)
+        end
+      end
+    end
+  end,
+})
+
+v12.Player:CreateSlider("SpinSpeedSlider", {
+  Title = "Spin Speed",
+  Default = 100,
+  Min = 10,
+  Max = 500,
+  Rounding = 0,
+  Callback = function(value71)
+    getgenv().spinSpeed = tonumber(value71)
+    local character24 = localPlayer.Character
+
+    if character24 then
+      local humanoidRootPart17 = character24:FindFirstChild("HumanoidRootPart")
+
+      if humanoidRootPart17 then
+        local spinning2 = humanoidRootPart17:FindFirstChild("Spinning")
+
+        if spinning2 then
+          spinning2.AngularVelocity = Vector3.new(0, getgenv().spinSpeed / 10, 0)
+        end
+      end
+    end
+  end,
+})
+
+localPlayer.CharacterAdded:Connect(function(character25)
+  character25:WaitForChild("HumanoidRootPart")
+  task.wait(0.5)
+  local humanoidRootPart18 = character25:FindFirstChild("HumanoidRootPart")
+
+  if getgenv().spinEnabled
+    and (not getgenv().modsRequireMatch or localPlayer:GetAttribute("Match"))
+    and humanoidRootPart18 then
+    for index17, value72 in ipairs(humanoidRootPart18:GetChildren()) do
+      if value72.Name == "Spinning" then
+        value72:Destroy()
+      end
+    end
+
+    local spinning3 = Instance.new("BodyAngularVelocity")
+    spinning3.Name = "Spinning"
+    spinning3.Parent = humanoidRootPart18
+    spinning3.MaxTorque = Vector3.new(0, math.huge, 0)
+    spinning3.AngularVelocity = Vector3.new(0, getgenv().spinSpeed / 10, 0)
+  end
+end)
+
+getgenv().speedEnabled = false
+getgenv().walkSpeedValue = 16
+getgenv().speedMode = "Normal"
+
+v12.Player:CreateToggle("SpeedToggle", {
+  Title = "Set Speed",
+  Default = false,
+  Callback = function(value73) getgenv().speedEnabled = value73 end,
+})
+
+v12.Player:CreateSlider("SpeedSlider", {
+  Title = "Speed Value",
+  Default = 16,
+  Min = 16,
+  Max = 150,
+  Rounding = 0,
+  Callback = function(value74) getgenv().walkSpeedValue = tonumber(value74) end,
+})
+
+v12.Player:CreateDropdown("SpeedModeDropdown", {
+  Title = "Speed Mode",
+  Values = { "Normal", "Blatant" },
+  Default = 1,
+  Callback = function(value75) getgenv().speedMode = value75 end,
+})
+
+v16.RenderStepped:Connect(function()
+  if not getgenv().modsRequireMatch or localPlayer:GetAttribute("Match") then
+    if not getgenv().speedEnabled then
+      return
+    else
+      local character26 = localPlayer.Character
+
+      if not (character26 and character26:FindFirstChild("Humanoid")
+        and character26:FindFirstChild("HumanoidRootPart")) then
+        return
+      end
+
+      local humanoid11 = character26.Humanoid
+      local humanoidRootPart19 = character26.HumanoidRootPart
+
+      if getgenv().speedMode ~= "Normal" then
+        if getgenv().speedMode == "Blatant" then
+          local moveDirection = humanoid11.MoveDirection
+
+          if moveDirection.Magnitude > 0 then
+            humanoidRootPart19.CFrame = humanoidRootPart19.CFrame
+              + moveDirection * (getgenv().walkSpeedValue / 50)
+          end
+        end
+      else
+        humanoid11.WalkSpeed = getgenv().walkSpeedValue
+      end
+
+      return
+    end
+  else
+    return
+  end
+end)
+
+getgenv().jumpEnabled = false
+getgenv().jumpPowerValue = 50
+
+v12.Player:CreateToggle("JumpToggle", {
+  Title = "Set Jump Power",
+  Default = false,
+  Callback = function(value76) getgenv().jumpEnabled = value76 end,
+})
+
+v12.Player:CreateSlider("JumpSlider", {
+  Title = "Jump Power Value",
+  Default = 50,
+  Min = 50,
+  Max = 200,
+  Rounding = 0,
+  Callback = function(value77) getgenv().jumpPowerValue = tonumber(value77) end,
+})
+
+v16.Heartbeat:Connect(function()
+  if (not getgenv().modsRequireMatch or localPlayer:GetAttribute("Match"))
+    and getgenv().jumpEnabled then
+    local character27 = localPlayer.Character
+
+    if character27 and character27:FindFirstChild("Humanoid") then
+      character27.Humanoid.UseJumpPower = true
+      character27.Humanoid.JumpPower = getgenv().jumpPowerValue
+    end
+  end
+end)
+
+local v109 = {}
+local v110 = {}
+local v111 = { "Press to try and refresh" }
+local emoteSelector = ""
+
+local function f36()
+  if localPlayer.Character then
+    v110 = {}
+    v111 = {}
+
+    for index18, value78 in ipairs(game:GetDescendants()) do
+      if value78:IsA("Animation") and not v110[value78.Name] then
+        v110[value78.Name] = value78
+        table.insert(v111, value78.Name)
+      end
+    end
+
+    for index19, value79 in ipairs(v109) do
+      if not v110[value79] then
+        local animation = Instance.new("Animation")
+        animation.AnimationId = value79
+
+        v110[value79] = animation
+        table.insert(v111, value79)
+      end
+    end
+
+    table.sort(v111)
+  end
+end
+
+local v112 = false
+local animator5, loadAnimation4
+
+local function f37(p42)
+  if not v112 then
+    v112 = true
+
+    fluent:Notify({
+      Title = "Warning",
+      Content = "Some emotes require server replicated parts and thus cannot be triggered without server interactions.",
+      Duration = 4,
+    })
+  end
+
+  if loadAnimation4 then
+    loadAnimation4:Stop()
+  end
+
+  if v110[p42] and animator5 then
+    loadAnimation4 = animator5:LoadAnimation(v110[p42])
+    loadAnimation4:Play()
+  end
+end
+
+f36()
+
+local function f38()
+  local humanoid12 = localPlayer.Character:WaitForChild("Humanoid")
+  animator5 = humanoid12:WaitForChild("Animator")
+
+  humanoid12:GetPropertyChangedSignal("MoveDirection"):Connect(function()
+    if loadAnimation4 and humanoid12.MoveDirection.Magnitude > 0 then
+      loadAnimation4:Stop()
+      loadAnimation4 = nil
+    end
+  end)
+end
+
+v12.Player:AddSection("Emotes")
+
+v12.Player:CreateDropdown("EmoteSelect", {
+  Title = "Emote Selector",
+  Values = v111,
+  Default = 1,
+  Callback = function(value80)
+    emoteSelector = value80
+    f37(value80)
+  end,
+})
+
+v12.Player:CreateKeybind("StartEmote", {
+  Title = "Start Emote",
+  Default = "X",
+  Mode = "Toggle",
+  Callback = function() f37(emoteSelector) end,
+})
+
+v12.Player:AddSection("Miscellaneous")
+
+v12.Player:CreateSlider("FovSlider", {
+  Title = "FOV",
+  Default = 70,
+  Min = 30,
+  Max = 120,
+  Rounding = 0,
+  Callback = function(value81) currentCamera.FieldOfView = value81 end,
+})
+
+getgenv().bunnyHopEnabled = false
+
+v12.Player:CreateToggle("AutoJumpToggle", {
+  Title = "Bunny Hop",
+  Default = false,
+  Callback = function(value82) getgenv().bunnyHopEnabled = value82 end,
+})
+
+v16.Heartbeat:Connect(function()
+  if (not getgenv().modsRequireMatch or localPlayer:GetAttribute("Match"))
+    and getgenv().bunnyHopEnabled then
+    local character28 = localPlayer.Character
+    local humanoid13 = character28 and character28:FindFirstChild("Humanoid")
+
+    if humanoid13 and humanoid13.MoveDirection.Magnitude > 0
+      and humanoid13.FloorMaterial ~= Enum.Material.Air then
+      humanoid13:ChangeState(Enum.HumanoidStateType.Jumping)
+    end
+  end
+end)
+
+getgenv().antiStunEnabled = false
+
+v12.Player:CreateToggle("AntiStunToggle", {
+  Title = "Anti Stun",
+  Default = false,
+  Callback = function(value83) getgenv().antiStunEnabled = value83 end,
+})
+
+v16.Heartbeat:Connect(function()
+  if ((not getgenv().modsRequireMatch or localPlayer:GetAttribute("Match")) and true or false)
+    and getgenv().antiStunEnabled and localPlayer.Character then
+    for index20, value84 in ipairs(localPlayer.Character:GetChildren()) do
+      if value84:IsA("BasePart") and value84.Anchored then
+        value84.Anchored = false
+      end
+    end
+  end
+end)
+
+localPlayer.CharacterAdded:Connect(f38)
+
+if localPlayer.Character then
+  f38()
+end
+
+saveManager:SetLibrary(fluent)
+interfaceManager:SetLibrary(fluent)
+
+saveManager:IgnoreThemeSettings()
+saveManager:SetIgnoreIndexes({})
+
+interfaceManager:SetFolder("SolunaDevelopment")
+saveManager:SetFolder("SolunaDevelopment/game")
+interfaceManager:BuildInterfaceSection(v12.Settings)
+saveManager:BuildConfigSection(v12.Settings)
+solunaDevelopmentWindow:SelectTab(1)
+
+fluent:Notify({
+  Title = "Soluna Development",
+  Content = "The script has been loaded.",
+  Duration = 8,
+})
+
+saveManager:LoadAutoloadConfig()
